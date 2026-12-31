@@ -35,7 +35,7 @@ jobs:
       - name: accessibility-widget/ is up to date (if not, run pnpm build and commit it)
         run: git add --intent-to-add accessibility-widget && git diff --exit-code --stat -- accessibility-widget
       - run: pnpm size
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: packages/widget/dist
@@ -64,7 +64,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps ${{ matrix.project == 'mobile' && 'chromium' || matrix.project }}
       - run: pnpm test:e2e --project=${{ matrix.project }}
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report-${{ matrix.project }}
           path: playwright-report
