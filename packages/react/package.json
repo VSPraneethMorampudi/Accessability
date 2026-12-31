@@ -22,7 +22,7 @@
     "@a11yw/widget": "workspace:*"
   },
   "devDependencies": {
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.4",
     "react": "^19.0.0"
   },
   "license": "MIT"
