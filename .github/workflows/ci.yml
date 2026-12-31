@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: read-only token for every job unless a job asks for more.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, types, unit tests, build, size
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm format:check
+      # Includes the "apply then remove returns the original DOM" test for every feature module.
+      - run: pnpm test
+      - run: pnpm build
+      # The folder people copy into their website has to be the one this code builds.
+      - name: accessibility-widget/ is up to date (if not, run pnpm build and commit it)
+        run: git add --intent-to-add accessibility-widget && git diff --exit-code --stat -- accessibility-widget
+      - run: pnpm size
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: packages/widget/dist
+          retention-days: 7
+
+  e2e:
+    name: Browser + axe (${{ matrix.project }})
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit, mobile]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: packages/widget/dist
+      - run: pnpm exec playwright install --with-deps ${{ matrix.project == 'mobile' && 'chromium' || matrix.project }}
+      - run: pnpm test:e2e --project=${{ matrix.project }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: playwright-report
+          retention-days: 14
+
+  security:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The shipped bundles have zero runtime dependencies; this guards the build toolchain.
+      - run: pnpm audit --audit-level high
+      - name: No runtime dependencies in the published widget
+        run: node -e "const p=require('./packages/widget/package.json'); if (Object.keys(p.dependencies||{}).length) { console.error('runtime deps found', p.dependencies); process.exit(1) }"

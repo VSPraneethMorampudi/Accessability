@@ -1,0 +1,67 @@
+/* What everything.html needs beside site.css. */
+#px {
+  font-size: 14px;
+}
+#justified {
+  text-align: justify;
+}
+#icon {
+  font-family: 'Icon font of the site', serif;
+}
+#card {
+  padding: 1rem;
+  color: #7a3b00;
+  background: linear-gradient(#ffe2c4, #ffc48a);
+  text-shadow: 1px 1px #fff;
+}
+.dot-red {
+  padding: 0.25rem 0.5rem;
+  color: #fff;
+  background: #c62828;
+}
+.dot-green {
+  padding: 0.25rem 0.5rem;
+  color: #fff;
+  background: #2e7d32;
+}
+#spin {
+  width: 6rem;
+  animation: slide 1s infinite alternate;
+}
+@keyframes slide {
+  to {
+    transform: translateX(200px);
+  }
+}
+#fade {
+  opacity: 0;
+  animation: show 30s 5s forwards;
+}
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+#banner {
+  width: 320px;
+  height: 80px;
+  background: #345 url(photo.svg);
+  color: #fff;
+}
+#tiny {
+  padding: 0;
+  font-size: 11px;
+  transition: background-color 2s;
+}
+#btn {
+  display: inline-block;
+  font-size: 12px;
+}
+#agree {
+  width: 13px;
+  height: 13px;
+}
+
+main {
+  overflow-x: clip; /* what moves must not make a phone page wider */
+}

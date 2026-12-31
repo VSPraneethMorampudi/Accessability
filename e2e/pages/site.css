@@ -1,0 +1,80 @@
+/* Styles of the test pages that are sized in rem, like most modern sites. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  color: #1b1f24;
+  background: #fff;
+}
+a {
+  color: #0a4d9b;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 1rem;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 1rem;
+  background: #0a4d9b;
+  color: #fff;
+}
+header a {
+  margin-right: 1rem;
+  color: #fff;
+}
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.fade-in {
+  opacity: 0;
+  animation: fade 1.2s 0.3s forwards;
+}
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+.carousel {
+  min-height: 5rem;
+}
+.carousel p {
+  display: none;
+}
+.carousel .active {
+  display: block;
+}
+input,
+select,
+button {
+  max-width: 100%;
+  font: inherit;
+}
+td,
+th {
+  padding: 0.5rem;
+  border: 1px solid #c8d0db;
+}
+.map {
+  height: 6rem;
+  background: #8bc34a;
+  color: #000;
+}
+.tall {
+  height: 120vh;
+}

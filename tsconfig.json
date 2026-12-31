@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@a11yw/widget": ["packages/widget/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/core/src",
+    "packages/ui/src",
+    "packages/features/src",
+    "packages/loader/src",
+    "packages/locales/src",
+    "packages/widget/src",
+    "packages/tts-proxy/src",
+    "packages/react/src",
+    "packages/vue/src",
+    "packages/*/test",
+    "e2e"
+  ]
+}

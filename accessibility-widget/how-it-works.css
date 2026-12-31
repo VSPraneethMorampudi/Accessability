@@ -1,0 +1,967 @@
+/* The page "How it works, and why". It needs nothing outside this folder. The diagram is made of ordinary
+   boxes and words, so it follows the text size and page colours a visitor chooses. */
+@font-face {
+  font-family: 'Atkinson';
+  src: url('fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson';
+  src: url('fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* For one sample only: the letters "Aa" on the option OpenDyslexic. */
+@font-face {
+  font-family: 'Dyslexic';
+  src: url('fonts/opendyslexic-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --yellow: #ffc629;
+  --ink: #1b1b1b;
+  --tint: #eef2f8;
+  --accent: #0b4fd6;
+  --line: #6f6f6f;
+  --hair: #c9d0db;
+  --edge: clamp(1rem, 4vw, 3rem);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    400 1.125rem/1.55 Atkinson,
+    system-ui,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.375rem, 1.3rem + 4vw, 4.5rem);
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: clamp(1.875rem, 1.4rem + 2vw, 2.875rem);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+.lead {
+  font-size: 1.3125rem;
+  line-height: 1.45;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 3px;
+}
+button {
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+[tabindex='-1']:focus {
+  outline: none;
+}
+/* Layout follows the width in letters, not in pixels: container queries also see the larger text that a
+   visitor chose with the button. */
+.top,
+main,
+.foot {
+  container-type: inline-size;
+}
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.skip {
+  position: absolute;
+  z-index: 2;
+  left: var(--edge);
+  top: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #000;
+  color: #fff;
+  transform: translateY(-300%);
+}
+.skip:focus {
+  transform: none;
+}
+.wrap {
+  max-width: calc(77rem + 2 * var(--edge));
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--edge);
+}
+@container (min-width: 60rem) {
+  .split {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 0 clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+}
+.split-head > * + * {
+  margin-top: 1.25rem;
+}
+@container (max-width: 59.99rem) {
+  .split-body {
+    margin-top: 2rem;
+  }
+}
+.top,
+.intro {
+  padding-inline: max(var(--edge), calc((100% - 77rem) / 2));
+}
+.top {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--hair);
+}
+.top ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+.top a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.top [aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-thickness: 4px;
+}
+.intro {
+  padding-top: clamp(2.5rem, 7vw, 5.5rem);
+}
+.intro h1 {
+  max-width: 15em;
+}
+.intro .lead {
+  max-width: 34em;
+  margin-top: 1.25rem;
+}
+.intro + .wrap,
+.intro + .paper > .wrap {
+  padding-top: 3rem;
+}
+.next {
+  padding-block: 2.5rem 7rem;
+}
+.next a {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.next a::after {
+  content: '';
+  display: block;
+}
+.tint {
+  background: var(--tint);
+}
+.under {
+  max-width: 40em;
+  margin-top: 1rem;
+}
+.after {
+  max-width: 40em;
+  margin-top: 2rem;
+}
+h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* --- pictures and icons ---
+   The pictures keep their own colours when a visitor changes the page colours: data-exclude in the page. */
+.i {
+  display: block;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+.tone {
+  fill: var(--tone, currentColor);
+  opacity: var(--tone-opacity, 0.2);
+}
+.on {
+  --tone: var(--yellow);
+  --tone-opacity: 1;
+}
+.pic {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.pic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #fff;
+  fill: currentColor;
+}
+.pic svg svg {
+  border-radius: 0;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.two > div > svg {
+  border: 3px solid var(--hair);
+}
+.two > .new > svg {
+  border-color: var(--ink);
+  outline: 4px solid var(--yellow);
+}
+.two p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-top: 0.75rem;
+  padding: 0 0.375rem;
+  background: #fff;
+}
+.pic .switch {
+  flex: none;
+  width: 2.5rem;
+  background: none;
+}
+/* The options as the panel shows them. */
+.strip {
+  display: flex;
+  margin-top: 1rem;
+  /* The yellow option lies over its neighbours, but never over the bar at the top. */
+  isolation: isolate;
+}
+.strip span {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.375rem 0.125rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 0.875rem;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.strip span + span {
+  margin-left: -1px;
+}
+.strip .on {
+  z-index: 1;
+  border-color: var(--ink);
+  background: var(--yellow);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  font-weight: 700;
+}
+.strip svg {
+  width: 2.5rem;
+  max-width: 100%;
+  background: none;
+}
+.slot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+}
+.slot .i {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.slot svg:not(.i) {
+  width: 2.5rem;
+  height: 2rem;
+  fill: currentColor;
+}
+.cell {
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+}
+
+/* --- the opening story --- */
+.story {
+  display: grid;
+  gap: 2rem clamp(1rem, 2.5vw, 2rem);
+  margin-top: 2.5rem;
+}
+.story svg {
+  border: 3px solid var(--hair);
+}
+.story li:last-child .pic > svg {
+  border-color: var(--ink);
+  outline: 4px solid var(--yellow);
+}
+.story p {
+  margin-top: 1rem;
+  font-size: 1.3125rem;
+  line-height: 1.35;
+}
+.story b {
+  display: block;
+}
+@container (min-width: 48rem) {
+  .story {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --- the tabs of the panel ---
+   They stay at the top of the screen, so every group is one press away. With very large text or in a
+   low window they would cover the page, and scroll away with it. */
+.tabs {
+  padding: 0.25rem max(var(--edge), calc((100% - 77rem) / 2));
+  border-block: 1px solid var(--hair);
+  background: #fff;
+}
+.tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 40rem;
+}
+.tabs li {
+  flex: 1 0 auto;
+}
+.tabs a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.125rem;
+  min-width: 3rem;
+  min-height: 3.5rem;
+  padding: 0.25rem 0.125rem;
+  border-bottom: 4px solid transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.tabs a:hover {
+  background: var(--tint);
+}
+.tabs .i {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.intro + .tabs {
+  margin-top: clamp(2.5rem, 7vw, 4.5rem);
+}
+@media (min-height: 30rem) {
+  @container (min-width: 19rem) {
+    .tabs {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+    }
+    .group,
+    #sets,
+    #label {
+      scroll-margin-top: 4.5rem;
+    }
+    .group h3 {
+      scroll-margin-top: 6.5rem;
+    }
+  }
+}
+/* Marks the group on the screen, where the browser can tell. The heading says it everywhere. */
+.tabs ul {
+  scroll-target-group: auto;
+}
+.tabs a:target-current {
+  border-color: var(--ink);
+}
+
+/* --- one feature: a moment, a picture, the reason --- */
+.group-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.group-head .i {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.features > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 2.25rem 0;
+}
+.features > li + li {
+  border-top: 1px solid var(--hair);
+}
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.name h4 {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.moment {
+  font-size: 1.3125rem;
+  line-height: 1.35;
+}
+.features .pic {
+  margin-block: 0.5rem;
+  max-width: 40rem;
+}
+.text {
+  max-width: 38em;
+}
+.text p + p {
+  margin-top: 0.5rem;
+}
+.proof {
+  font-size: 1rem;
+}
+.text details {
+  margin-top: 0.25rem;
+}
+summary {
+  width: fit-content;
+  padding: 0.625rem 0.75rem 0.625rem 0;
+  cursor: pointer;
+}
+summary b {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+summary .proof {
+  margin-left: 0.75rem;
+}
+.bars {
+  display: inline-block;
+  width: 1.375rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+}
+@container (min-width: 60rem) {
+  .features > li {
+    grid-template: 'pic name' auto 'pic moment' auto 'pic text' 1fr / minmax(0, 6fr) minmax(0, 6fr);
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  .features .name {
+    grid-area: name;
+  }
+  .features .moment {
+    grid-area: moment;
+  }
+  .features .pic {
+    grid-area: pic;
+    margin-block: 0;
+  }
+  .features .text {
+    grid-area: text;
+  }
+}
+
+/* A phone with very large text: pictures and options below each other. */
+@container (max-width: 17rem) {
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .strip {
+    flex-wrap: wrap;
+  }
+  .strip span {
+    flex-basis: 40%;
+    margin: 0 -1px -1px 0;
+  }
+  .name,
+  .group-head h3 {
+    flex-wrap: wrap;
+  }
+}
+
+/* --- what people should know before they rely on it --- */
+.good {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.good .i {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.foot .good {
+  width: fit-content;
+  max-width: 44rem;
+}
+/* Like the label on a packet of food: the same facts in the same place, short enough to read. */
+.label {
+  display: grid;
+  margin-top: 2.5rem;
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+}
+.label section {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+.label section + section {
+  border-top: 3px solid var(--ink);
+}
+.label h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+}
+.label dl {
+  margin: 0.75rem 0 0;
+}
+.label dl div {
+  padding: 0.625rem 0;
+}
+.label dl div + div {
+  border-top: 1px solid var(--hair);
+}
+.label dt {
+  font-weight: 700;
+}
+.label dd {
+  margin: 0;
+}
+@container (min-width: 56rem) {
+  .label {
+    grid-template-columns: 1fr 1fr;
+  }
+  .label section:nth-child(2) {
+    border-top: 0;
+  }
+  .label section:nth-child(even) {
+    border-left: 3px solid var(--ink);
+  }
+}
+
+/* --- ready-made sets --- */
+.sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.sets > li {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+.sets .big {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.sets h3 {
+  margin-top: 0.5rem;
+}
+.sets p {
+  margin-top: 0.25rem;
+}
+.sets ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hair);
+}
+.sets li li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+/* --- the diagram --- */
+.arch {
+  margin-top: 2.5rem;
+}
+.arch-zone {
+  padding: 1.25rem clamp(0.75rem, 2vw, 1.75rem) clamp(1rem, 2vw, 1.75rem);
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--tint);
+}
+.arch-where {
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+.outside {
+  border-style: dashed;
+  background: none;
+}
+.outside ul {
+  display: grid;
+  gap: 1rem 2.5rem;
+}
+.node {
+  padding: 1.25rem;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: #fff;
+}
+.node h3 {
+  font-size: 1.375rem;
+}
+.node .pic {
+  max-width: 17rem;
+  margin-bottom: 1rem;
+}
+.node p,
+.node ul {
+  margin-top: 0.375rem;
+}
+.part {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.part li + li {
+  margin-top: 0.25rem;
+}
+.wire {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.25;
+}
+.wire svg {
+  flex: none;
+  width: 4rem;
+  height: 1rem;
+}
+.wires {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding: 0.75rem 0.5rem;
+}
+/* One above the other: arrows point down and up. */
+.wire svg {
+  width: 2.5rem;
+  margin-block: 0.75rem;
+  order: -1;
+  transform: rotate(90deg);
+}
+.wire.back svg {
+  transform: rotate(-90deg);
+}
+.down {
+  padding: 0.25rem 0.5rem;
+}
+.arch figcaption {
+  margin-top: 0.75rem;
+}
+@container (min-width: 68rem) {
+  .arch-row {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) 8.5rem minmax(0, 8fr) 8.5rem minmax(0, 4fr);
+    align-items: center;
+  }
+  .wires {
+    display: grid;
+    gap: 2rem;
+    padding: 0 0.75rem;
+  }
+  .wires .wire {
+    display: grid;
+    gap: 0.375rem;
+    justify-items: center;
+    text-align: center;
+  }
+  .wires .wire svg {
+    order: 0;
+    width: 100%;
+    margin: 0;
+    transform: none;
+  }
+  .wires .back svg {
+    transform: scaleX(-1);
+  }
+  .outside ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --- one press, step by step --- */
+.flow-title {
+  margin-top: 3.5rem;
+}
+.flow {
+  counter-reset: step;
+  display: grid;
+  gap: 1rem 1.5rem;
+  margin-top: 1.25rem;
+}
+.flow li {
+  position: relative;
+  padding: 0.25rem 0 0 2.75rem;
+  counter-increment: step;
+}
+.flow li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.flow b {
+  display: block;
+}
+.flow .pic {
+  max-width: 17rem;
+  margin-bottom: 0.75rem;
+}
+.flow svg {
+  border: 3px solid var(--hair);
+}
+@container (min-width: 60rem) {
+  .flow {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .flow li {
+    padding: 2.75rem 0 0;
+    border-top: 2px solid var(--accent);
+  }
+  .flow li::before {
+    top: 0.625rem;
+  }
+}
+
+/* --- decisions, kinds of research --- */
+.decisions,
+.kinds {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  margin-top: 2.5rem;
+}
+.decisions p,
+.kinds p {
+  max-width: 36em;
+  margin-top: 0.5rem;
+}
+@container (min-width: 52rem) {
+  .decisions,
+  .kinds {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --- features and sources --- */
+.levels p + p {
+  margin-top: 0.25rem;
+}
+.group {
+  margin-top: 4rem;
+}
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+}
+.group-head h3,
+.src-group {
+  font-size: 1.875rem;
+}
+.group-head button {
+  background: none;
+  color: var(--accent);
+}
+.group-head button:hover {
+  background: var(--tint);
+}
+.src-group {
+  margin-top: 3.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+}
+.rows > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem clamp(2rem, 5vw, 5rem);
+  padding: 1.25rem 0;
+}
+.rows > li + li {
+  border-top: 1px solid var(--hair);
+}
+.row-head p {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+}
+.rows > li > div:last-child {
+  max-width: 44em;
+}
+.rows > li > div:last-child p + p {
+  margin-top: 0.375rem;
+}
+.what {
+  font-weight: 700;
+}
+.checked {
+  font-size: 1rem;
+}
+@container (min-width: 52rem) {
+  .rows > li {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+/* The entry a link has led to. */
+.sources > li:target {
+  outline: 3px solid var(--accent);
+  outline-offset: 0.5rem;
+}
+.sources > li {
+  scroll-margin-top: 1.5rem;
+}
+
+/* --- limits, adding it, readers --- */
+.foot {
+  background: var(--tint);
+}
+.foot h2 {
+  font-size: 1.75rem;
+}
+.foot .wrap {
+  padding-bottom: 7rem;
+}
+.steps {
+  margin: 1.25rem 0 3.5rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+.steps li {
+  max-width: 44em;
+  padding-left: 0.375rem;
+}
+.steps li + li {
+  margin-top: 0.5rem;
+}
+code {
+  font-family: Consolas, 'Cascadia Mono', Menlo, monospace;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.plain li + li {
+  margin-top: 1rem;
+}
+.who {
+  margin: 1.25rem 0 0;
+}
+.who div {
+  display: grid;
+  gap: 0 3rem;
+  padding: 0.75rem 0;
+}
+.who dt {
+  font-weight: 700;
+}
+.who dd {
+  margin: 0;
+}
+@container (min-width: 52rem) {
+  .who div {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+@media print {
+  details::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+  .top,
+  .tabs,
+  .skip,
+  .group-head button {
+    display: none;
+  }
+  .rows > li,
+  .features > li,
+  .sets > li,
+  .decisions li,
+  .node {
+    break-inside: avoid;
+  }
+}

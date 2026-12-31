@@ -1,0 +1,32 @@
+[
+  {
+    "name": "The one line, accessibility.js (blocking; paints saved settings, then loads the rest)",
+    "path": "packages/widget/dist/accessibility.js",
+    "limit": "5.75 KB",
+    "gzip": true
+  },
+  {
+    "name": "Head loader (blocking; carries the page stylesheet so there is no flash)",
+    "path": "packages/widget/dist/a11yw-loader.js",
+    "limit": "5.5 KB",
+    "gzip": true
+  },
+  {
+    "name": "Script-tag bundle (core + panel + all modules + en/hi strings)",
+    "path": "packages/widget/dist/a11yw.js",
+    "limit": "58 KB",
+    "gzip": true
+  },
+  {
+    "name": "npm entry (core + panel, lazy modules excluded)",
+    "path": ["packages/widget/dist/esm/index.js", "packages/widget/dist/esm/chunks/index-*.js"],
+    "limit": "52 KB",
+    "gzip": true
+  },
+  {
+    "name": "Largest lazy module (read aloud)",
+    "path": "packages/widget/dist/esm/chunks/speaker-*.js",
+    "limit": "8 KB",
+    "gzip": true
+  }
+]

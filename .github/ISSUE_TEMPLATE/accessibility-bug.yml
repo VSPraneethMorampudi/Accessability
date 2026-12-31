@@ -1,0 +1,39 @@
+name: Accessibility problem
+description: Something in the widget is hard or impossible to use with your setup.
+labels: [accessibility, triage]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you. Problems that block assistive-technology users are our highest priority.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What were you trying to do, and what got in the way?
+    validations:
+      required: true
+  - type: input
+    id: at
+    attributes:
+      label: Assistive technology and version (if any)
+      placeholder: NVDA 2026.3, TalkBack, VoiceOver, Voice Access, switch access, browser zoom 400%...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, device and operating system
+      placeholder: Chrome 140 on Android 15, Redmi Note 13
+  - type: input
+    id: lang
+    attributes:
+      label: Widget language
+      placeholder: Hindi
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How much does it block you?
+      options:
+        - I can't use the site at all
+        - I can work around it
+        - It's annoying but not blocking
+    validations:
+      required: true

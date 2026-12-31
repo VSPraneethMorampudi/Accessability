@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release # requires a reviewer approval in repo settings
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # npm provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm typecheck && pnpm test
+      - run: pnpm build
+      - run: pnpm size
+      - run: pnpm package:cms
+
+      - name: Versioned files for self-hosting (/vX.Y.Z/ and /vX/ channel)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          MAJOR="${VERSION%%.*}"
+          mkdir -p "release/v$VERSION" "release/v$MAJOR"
+          cp -r packages/widget/dist/a11yw.js packages/widget/dist/a11yw-loader.js packages/widget/dist/integrity.json packages/widget/dist/snippet.html packages/widget/dist/fonts "release/v$VERSION/"
+          cp -r "release/v$VERSION/." "release/v$MAJOR/"
+          (cd release && zip -r "a11yw-v$VERSION.zip" "v$VERSION")
+          zip -r "release/accessibility-widget-v$VERSION.zip" accessibility-widget
+          (cd packages/wordpress && zip -r "../../release/a11y-widget-wordpress-v$VERSION.zip" a11y-widget)
+          (cd packages/drupal && zip -r "../../release/a11yw-drupal-v$VERSION.zip" a11yw)
+
+      - name: Publish npm packages
+        run: |
+          pnpm --filter @a11yw/widget publish --access public --provenance --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: GitHub release with SRI hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          {
+            echo "## Integrity (SRI)"
+            echo '```json'; cat packages/widget/dist/integrity.json; echo '```'
+            echo "See CHANGELOG.md for the WCAG criteria and assistive-tech combinations retested in this release."
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" --notes-file notes.md release/*.zip

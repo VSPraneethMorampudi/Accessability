@@ -1,0 +1,18 @@
+# Files are copied into js/vendor by `pnpm package:cms`. Served from the site's own domain.
+loader:
+  version: 0.1.0
+  header: true
+  js:
+    js/vendor/a11yw-loader.js: { minified: true, preprocess: false }
+
+widget:
+  version: 0.1.0
+  js:
+    # data-auto-init="false": the behavior below starts it with drupalSettings.
+    js/vendor/a11yw.js:
+      { minified: true, preprocess: false, attributes: { defer: true, data-auto-init: 'false' } }
+    js/a11yw.drupal.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

@@ -1,0 +1,6 @@
+# The same bytes on every computer. The accessibility-widget folder is compared with a fresh build in CI.
+* text=auto eol=lf
+*.woff2 binary
+*.webp binary
+*.webm binary
+*.wav binary

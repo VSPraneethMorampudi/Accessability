@@ -1,0 +1,18 @@
+{
+  "name": "@a11yw/features",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One module per control. Each implements apply()/remove(); remove() must fully undo apply().",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@a11yw/core": "workspace:*"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@a11yw/locales": "workspace:*"
+  }
+}

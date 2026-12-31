@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- A single-page app: the content and the page language change without a page load. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test page: single-page app</title>
+    <link rel="stylesheet" href="site.css" />
+    <script src="/accessibility-widget/accessibility.js"></script>
+    <script src="spa.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main"><a href="#/home">Home</a> <a href="#/reports">Reports</a></nav>
+      <button type="button" id="lang">हिन्दी</button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </body>
+</html>

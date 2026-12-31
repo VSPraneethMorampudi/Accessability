@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- A government service page, sized in rem, with the two-file method and the gov preset. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test page: government service</title>
+    <link rel="stylesheet" href="site.css" />
+    <script src="/a11yw/a11yw-loader.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header>
+      <nav aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#apply">Apply</a>
+        <a href="#notices">Notices</a>
+      </nav>
+    </header>
+    <main id="main">
+      <h1>Apply for a residence certificate</h1>
+      <section class="fade-in" aria-labelledby="about">
+        <h2 id="about">About this service</h2>
+        <p>
+          Apply online for a residence certificate. It takes about ten minutes. You need your
+          Aadhaar number, a recent photo and proof of address. The certificate is sent to your
+          DigiLocker within seven working days.
+        </p>
+        <p lang="hi">
+          निवास प्रमाणपत्र के लिए ऑनलाइन आवेदन करें। इसमें लगभग दस मिनट लगते हैं। आपको अपना आधार नंबर, हाल की
+          फ़ोटो और पते का प्रमाण चाहिए।
+        </p>
+        <!-- Two texts side by side: they must not be read as one word. -->
+        <dl>
+          <dt>Fee</dt>
+          <dd>₹30</dd>
+          <dt>Time</dt>
+          <dd>7 working days</dd>
+        </dl>
+      </section>
+      <section aria-labelledby="services">
+        <h2 id="services">Services</h2>
+        <div class="carousel" role="group" aria-label="Highlights">
+          <p>Residence certificate: apply online, no office visit needed.</p>
+          <p>Income certificate: now linked with DigiLocker.</p>
+          <p>Caste certificate: track your application by SMS.</p>
+        </div>
+        <img
+          src="photo.svg"
+          alt="A district service centre with a queue of citizens"
+          width="480"
+          height="300"
+        />
+      </section>
+      <section aria-labelledby="apply">
+        <h2 id="apply">Apply</h2>
+        <form>
+          <p><label for="name">Full name</label> <input id="name" autocomplete="name" /></p>
+          <p>
+            <label for="district">District</label>
+            <select id="district">
+              <option>Example Nagar</option>
+              <option>Sample Pur</option>
+            </select>
+          </p>
+          <button type="button">Submit application</button>
+        </form>
+      </section>
+      <section aria-labelledby="notices">
+        <h2 id="notices">Notices</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Notice</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>02-12-2026</td>
+              <td><a href="#notices">Revised fee schedule</a></td>
+            </tr>
+            <tr>
+              <td>28-11-2026</td>
+              <td><a href="#notices">Holiday list 2027</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="map" role="img" aria-label="Map of district offices">District map</div>
+      </section>
+      <section aria-labelledby="statement">
+        <h2 id="statement" tabindex="-1">Accessibility statement</h2>
+        <p>How this service meets the guidelines, and where it doesn't yet.</p>
+        <p><a href="#statement" data-a11yw-open>Accessibility options</a></p>
+      </section>
+    </main>
+    <script src="carousel.js" defer></script>
+    <script
+      src="/a11yw/a11yw.js"
+      data-preset="gov"
+      data-statement-url="#statement"
+      data-report-url="mailto:webmaster@example.in"
+      data-feedback-url="/e2e/px.html?from=widget"
+      data-exclude=".map"
+      defer
+    ></script>
+  </body>
+</html>

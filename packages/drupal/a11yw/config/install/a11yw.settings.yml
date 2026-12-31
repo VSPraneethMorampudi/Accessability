@@ -1,0 +1,14 @@
+preset: commercial
+languages:
+  - en
+  - hi
+side: right
+bottom: 24
+side_offset: 24
+statement_url: ''
+report_url: ''
+shortcut: true
+accent: ''
+tts_endpoint: ''
+exclude: ''
+disabled: {}

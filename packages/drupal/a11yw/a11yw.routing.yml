@@ -1,0 +1,7 @@
+a11yw.settings:
+  path: '/admin/config/user-interface/a11yw'
+  defaults:
+    _form: '\Drupal\a11yw\Form\SettingsForm'
+    _title: 'Accessibility widget'
+  requirements:
+    _permission: 'administer a11yw'

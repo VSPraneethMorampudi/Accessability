@@ -1,0 +1,1115 @@
+/* Monsoon Watch: demo page for the accessibility widget.
+   Monsoon sky, a map drawn like a weather chart, and four warning colours that are used for nothing else.
+   The level is always said three ways: colour, number of drops, and words. */
+
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('fonts/anek-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anek Devanagari';
+  src: url('fonts/anek-devanagari.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range:
+    U+900-97F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+:root {
+  --sky: #17323d;
+  --ink: #0f242c;
+  --cloud: #e6edf0;
+  --river: #00566b;
+  --line: #5d7079;
+  --edge: clamp(1rem, 4vw, 3rem);
+  --font: 'Anek Latin', 'Nirmala UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+:lang(hi) {
+  --font: 'Anek Latin', 'Anek Devanagari', 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;
+}
+/* The English page doesn't fetch the Hindi font for one word on the language button. */
+#lang:lang(hi),
+.choice :lang(hi) {
+  font-family: 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;
+}
+
+.l0 {
+  --level: #a9d3b0;
+  --on-level: #000;
+}
+.l1 {
+  --level: #ffd500;
+  --on-level: #000;
+}
+.l2 {
+  --level: #ff9200;
+  --on-level: #000;
+}
+.l3 {
+  --level: #cc1b2b;
+  --on-level: #fff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1.1875rem/1.5 var(--font);
+}
+:lang(hi) body {
+  line-height: 1.65;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+pre,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.75rem, 1.2rem + 4.4vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+}
+h2 {
+  font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.375rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+:lang(hi) :is(h1, h2, h3) {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+:lang(hi) h1 {
+  font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
+}
+.lead {
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+a {
+  color: var(--river);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 3px;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  max-width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--river);
+  border-radius: 4px;
+  background: var(--river);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--sky);
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}
+[hidden] {
+  display: none !important;
+}
+svg {
+  fill: currentColor;
+}
+/* Layout follows the width in letters, not in pixels: container queries, unlike media queries, also see
+   the larger text that a visitor chose with the accessibility button. Not on <body>: that would make it
+   the frame for everything with position: fixed, such as the button itself. */
+.demo-bar,
+.top,
+main,
+.foot {
+  container-type: inline-size;
+}
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  z-index: 2;
+  left: var(--edge);
+  top: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  color: #000;
+  transform: translateY(-300%);
+}
+.skip:focus {
+  transform: none;
+}
+.wrap {
+  max-width: calc(77rem + 2 * var(--edge));
+  margin-inline: auto;
+  padding: clamp(3.5rem, 8vw, 6.5rem) var(--edge);
+}
+@container (min-width: 60rem) {
+  .split {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 0 clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+}
+.split-head > * + * {
+  margin-top: 1.25rem;
+}
+@container (max-width: 59.99rem) {
+  .split-body {
+    margin-top: 2.5rem;
+  }
+}
+
+/* --- drops --- */
+.drops {
+  display: inline-flex;
+  gap: 0.2em;
+  vertical-align: -0.15em;
+}
+.drops svg {
+  width: 0.75em;
+  height: 1.05em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  opacity: 0.45;
+}
+.drops svg.on {
+  fill: currentColor;
+  opacity: 1;
+}
+
+/* --- demo bar and header --- */
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem var(--edge);
+  background: var(--cloud);
+  font-size: 1.0625rem;
+}
+.demo-bar p {
+  padding: 0.375rem 0;
+}
+.demo-bar ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.demo-bar a {
+  display: block;
+  padding: 0.5rem 0;
+  color: inherit;
+  font-weight: 600;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2rem;
+  padding: 0.75rem var(--edge);
+  background: var(--sky);
+  color: #fff;
+}
+.top a {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  color: inherit;
+  text-decoration: none;
+}
+.top a:hover,
+#lang:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+.top .brand {
+  gap: 0.6rem;
+  margin-right: auto;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.brand svg {
+  flex: none;
+  width: 1.35rem;
+  height: 1.95rem;
+}
+.top ul,
+.top-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+@container (max-width: 30rem) {
+  .top :is(ul, .top-tools) {
+    gap: 0 0.875rem;
+    font-size: 1.0625rem;
+  }
+}
+.top-tools a,
+#lang {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+#lang {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.top :focus-visible,
+.now :focus-visible,
+.sms :focus-visible,
+.foot :focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* --- now: the headline and the map --- */
+.now {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge) clamp(2rem, 4vw, 3.5rem);
+  background: var(--sky);
+  color: #fff;
+}
+@container (min-width: 60rem) {
+  .now {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    gap: 1rem;
+    align-items: center;
+  }
+}
+.now-text {
+  position: relative;
+  z-index: 1;
+}
+.now-text .lead {
+  margin-top: 1.25rem;
+  max-width: 28em;
+}
+.time {
+  margin-top: 0.25rem;
+}
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 2rem;
+}
+.pick label {
+  font-weight: 600;
+}
+select {
+  min-height: 3rem;
+  max-width: 100%;
+  padding: 0.375rem 2.5rem 0.375rem 0.875rem;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  appearance: none;
+}
+/* The arrow is drawn in the text colour. As a background picture it would vanish on a dark page. */
+.select {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  color: var(--ink);
+}
+.select svg {
+  position: absolute;
+  right: 0.875rem;
+  top: calc(50% - 0.25rem);
+  width: 0.75rem;
+  height: 0.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.result {
+  max-width: 30rem;
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem 1.125rem;
+  background: var(--level);
+  color: var(--on-level);
+}
+.result-level {
+  margin-bottom: 0.25rem;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.result-level .drops {
+  margin-right: 0.6rem;
+}
+
+.now-map {
+  min-width: 0;
+}
+.map {
+  display: block;
+  width: 100%;
+  max-height: 44rem;
+  overflow: visible;
+}
+.map .lines {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  opacity: 0.17;
+}
+.districts path {
+  fill: var(--level);
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+.districts .on {
+  stroke-width: 9;
+}
+.map .rivers {
+  fill: none;
+  stroke: var(--sky);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.rain {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: rain 1.5s linear infinite;
+}
+@keyframes rain {
+  from {
+    transform: translate(134px, -480px);
+  }
+}
+.map .names {
+  pointer-events: none;
+  text-anchor: middle;
+  font-size: 25px;
+  font-weight: 650;
+  font-stretch: 85%;
+}
+.map .names .n3 {
+  fill: #fff;
+}
+.map .names g {
+  fill: #000;
+}
+@container (max-width: 48rem) {
+  .map .names {
+    font-size: 40px;
+  }
+  .map .n0 {
+    display: none;
+  }
+}
+
+/* --- help where it is needed: opens the panel on the right tab --- */
+.aid button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.aid button:hover {
+  text-decoration-thickness: 3px;
+}
+/* Beside a picture or a box, a long word may break instead of sticking out. */
+.aid button,
+.choice {
+  max-width: 100%;
+}
+.aid span,
+.choice span {
+  min-width: 0;
+}
+.aid svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.now-map .aid {
+  position: relative;
+}
+
+/* --- news --- */
+.news {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem var(--edge);
+  background: var(--cloud);
+}
+.news h2 {
+  font-size: 1.375rem;
+  letter-spacing: 0;
+}
+.news button {
+  border-color: var(--line);
+  background: none;
+  color: inherit;
+}
+.news button:hover {
+  background: #fff;
+}
+.ticker {
+  overflow: hidden;
+}
+.ticker-run {
+  display: flex;
+  width: max-content;
+  animation: news 48s linear infinite;
+}
+.ticker:hover .ticker-run {
+  animation-play-state: paused;
+}
+@keyframes news {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker ul {
+  display: flex;
+  gap: 3.5rem;
+  padding-right: 3.5rem;
+}
+.ticker time {
+  margin-right: 0.4em;
+  font-weight: 700;
+}
+.still .ticker-run {
+  width: auto;
+  animation: none;
+}
+.still .ticker ul {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.5rem 0;
+}
+.still .ticker ul + ul {
+  display: none;
+}
+@container (max-width: 48rem) {
+  .news {
+    grid-template-columns: 1fr auto;
+  }
+  .ticker {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* --- the four levels: wider, heavier and larger as the danger rises --- */
+.scale {
+  margin-top: 2.5rem;
+}
+.scale li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  align-items: center;
+  padding: var(--pad) clamp(1rem, 2.5vw, 2rem);
+  background: var(--level);
+  color: var(--on-level);
+}
+.scale .drops {
+  font-size: 1.75rem;
+}
+.scale strong {
+  font-size: min(var(--size), 13cqi);
+  font-weight: var(--weight);
+  font-stretch: var(--width);
+  line-height: 1.05;
+}
+.scale-do b {
+  display: block;
+}
+.scale .l0 {
+  --pad: 0.875rem;
+  --size: 1.625rem;
+  --weight: 400;
+  --width: 82%;
+}
+.scale .l1 {
+  --pad: 1.125rem;
+  --size: 2rem;
+  --weight: 550;
+  --width: 95%;
+}
+.scale .l2 {
+  --pad: 1.5rem;
+  --size: 2.625rem;
+  --weight: 700;
+  --width: 108%;
+}
+.scale .l3 {
+  --pad: 2.25rem;
+  --size: clamp(2.75rem, 1.5rem + 3.6vw, 4.25rem);
+  --weight: 800;
+  --width: 125%;
+}
+:lang(hi) .scale strong {
+  line-height: 1.3;
+}
+@container (max-width: 19rem) {
+  .scale strong {
+    font-stretch: 75%;
+  }
+}
+:lang(hi) .scale .l3 {
+  --size: clamp(2.25rem, 1.5rem + 2.2vw, 3.25rem);
+}
+@container (min-width: 60rem) {
+  .scale li {
+    grid-template-columns: 6rem minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .scale .l0 {
+    width: 70%;
+  }
+  .scale .l1 {
+    width: 80%;
+  }
+  .scale .l2 {
+    width: 90%;
+  }
+}
+
+/* --- advice --- */
+.advice figure {
+  position: relative;
+}
+.advice img {
+  display: block;
+  width: 100%;
+  height: clamp(17rem, 42vw, 34rem);
+  object-fit: cover;
+  object-position: 60% 80%;
+}
+.advice figcaption {
+  padding: 0.75rem var(--edge) 0;
+}
+.advice .split-body h3 {
+  margin-top: 2.5rem;
+}
+.advice .split-body h3:first-child {
+  margin-top: 0;
+}
+.advice .split-body ul {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.advice .split-body li {
+  max-width: 34em;
+  padding-left: 0.375rem;
+}
+.advice .split-body li + li {
+  margin-top: 0.5rem;
+}
+.advice li::marker {
+  color: var(--river);
+}
+.call {
+  font-size: 1.375rem;
+}
+.call a {
+  font-weight: 700;
+}
+
+/* --- rainfall: a table, with one bar per row --- */
+.rainfall {
+  background: var(--cloud);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.25;
+}
+th,
+td {
+  padding: 0.625rem 0.75rem;
+  text-align: start;
+  vertical-align: baseline;
+}
+th:first-child,
+td:first-child {
+  padding-inline-start: 0;
+}
+thead th {
+  border-bottom: 2px solid var(--ink);
+}
+tbody th {
+  font-weight: 600;
+}
+tbody tr + tr > * {
+  border-top: 1px solid #c3d0d5;
+}
+td:last-child,
+th:last-child {
+  padding-inline-end: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+td:nth-child(2) {
+  white-space: nowrap;
+}
+td .drops {
+  margin-right: 0.5rem;
+}
+.bar {
+  display: none;
+}
+/* On phones, three columns that always fit, also with large text and wide spacing. */
+@container (max-width: 26rem) {
+  table {
+    table-layout: fixed;
+  }
+  th,
+  td {
+    padding-inline: 0.125rem;
+  }
+  th:first-child {
+    width: 40%;
+  }
+  th:last-child {
+    width: 20%;
+  }
+  td:nth-child(2) {
+    white-space: normal;
+  }
+}
+@container (max-width: 19rem) {
+  table {
+    font-stretch: 75%;
+  }
+  th:first-child {
+    width: 44%;
+  }
+  td .drops {
+    display: flex;
+  }
+}
+/* Very large text on a phone: the district on one line, its warning and rain on the next. The roles in the
+   HTML keep it a table for screen readers, whatever its display is. */
+@container (max-width: 13.5rem) {
+  tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  tr > :first-child {
+    grid-column: 1 / -1;
+    width: auto;
+    padding-bottom: 0;
+  }
+  tr > :last-child {
+    width: auto;
+  }
+  tr > :not(:first-child) {
+    border-top: 0;
+  }
+}
+@container (min-width: 36rem) {
+  .amount {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  th:last-child,
+  td:last-child {
+    width: 100%;
+    text-align: start;
+  }
+  .bar {
+    display: block;
+    width: calc(var(--mm) / 150 * (100% - 3rem));
+    /* made of its borders: high-contrast page colours remove backgrounds */
+    border-block: 0.375rem solid var(--river);
+    border-radius: 0 4px 4px 0;
+  }
+}
+
+/* --- sirens and film --- */
+.sirens > div > * + * {
+  margin-top: 1.25rem;
+}
+.siren-list li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+  padding: 1rem 0;
+}
+@container (max-width: 30rem) {
+  .siren-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .siren-list li > svg {
+    width: 11rem;
+    max-width: 100%;
+  }
+}
+.siren-list li + li {
+  border-top: 1px solid #c3d0d5;
+}
+.siren-list svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  grid-row: span 2;
+}
+.siren-list .playhead {
+  stroke: var(--river);
+  opacity: 0;
+}
+.playing .playhead {
+  opacity: 1;
+}
+.siren-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-self: start;
+}
+.siren-list button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+  stroke: none;
+}
+@container (max-width: 59.99rem) {
+  .film {
+    margin-top: 3rem;
+  }
+}
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--sky);
+}
+
+/* --- forms --- */
+.sms {
+  background: var(--river);
+  color: #fff;
+}
+.sms .wrap,
+.rainfall .wrap {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.field + .field,
+.field + button {
+  margin-top: 1.5rem;
+}
+.field > label:not(.choice),
+legend {
+  display: block;
+  font-weight: 600;
+}
+.hint {
+  font-size: 1.0625rem;
+}
+input[type='text'],
+input[type='tel'] {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.375rem 0.875rem;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+}
+.field > :is(input, .select) {
+  margin-top: 0.375rem;
+}
+#phone {
+  display: block;
+  max-width: 16rem;
+}
+input::placeholder {
+  color: #5a6c75;
+  opacity: 1;
+}
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  margin-right: 1.5rem;
+  cursor: pointer;
+}
+.choice input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--sky);
+}
+.sms button {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+.sms button:hover {
+  background: var(--cloud);
+}
+.sms .error {
+  width: fit-content;
+  margin-top: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  background: #fff;
+  color: #a81220;
+  font-weight: 600;
+}
+.sms [aria-invalid] {
+  border-color: #a81220;
+  outline: 2px solid #fff;
+}
+.done {
+  margin-top: 1rem;
+  max-width: 34em;
+}
+
+/* --- about the demo --- */
+.tries li {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+.tries li + li {
+  border-top: 1px solid #c3d0d5;
+}
+.tries button {
+  justify-self: start;
+  background: none;
+  color: var(--river);
+}
+.tries button:hover {
+  background: var(--cloud);
+}
+@container (min-width: 40rem) {
+  .tries li {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+  }
+  .tries button {
+    justify-self: stretch;
+  }
+}
+.add {
+  background: var(--cloud);
+}
+.steps {
+  counter-reset: step;
+  margin-top: 2.5rem;
+}
+.steps > li {
+  position: relative;
+  padding-left: 3.5rem;
+  counter-increment: step;
+}
+.steps > li + li {
+  margin-top: 2rem;
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.15rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+pre {
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--sky);
+  color: #fff;
+  font:
+    1.0625rem/1.5 Consolas,
+    'Cascadia Mono',
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+code {
+  font: inherit;
+}
+.copy {
+  margin-top: 0.75rem;
+}
+#copied {
+  margin-left: 0.75rem;
+  font-weight: 600;
+}
+.options {
+  margin-top: 3.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #fff;
+}
+.options > p {
+  margin: 0.25rem 0 1.5rem;
+}
+@container (min-width: 48rem) {
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 3rem;
+  }
+  .options > h3,
+  .options > p,
+  .options .wide {
+    grid-column: 1 / -1;
+  }
+  .options > p {
+    margin: -1.25rem 0 0;
+  }
+  .options .field {
+    margin: 0;
+  }
+}
+input[type='color'] {
+  width: 5rem;
+  height: 3rem;
+  padding: 0.25rem;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+.options .error {
+  color: #a81220;
+  font-weight: 600;
+}
+.wide .hint {
+  padding-left: 2.1rem;
+}
+
+.foot {
+  background: var(--ink);
+  color: #fff;
+}
+.foot .wrap {
+  padding-block: 3.5rem 7rem;
+}
+.foot h2 {
+  font-size: 1.5rem;
+  letter-spacing: 0;
+}
+.foot p {
+  max-width: 36em;
+  margin-top: 0.75rem;
+}
+.foot a {
+  color: inherit;
+}
+@container (max-width: 59.99rem) {
+  .foot section + section {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rain,
+  .ticker-run {
+    animation: none;
+  }
+}

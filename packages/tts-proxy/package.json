@@ -1,0 +1,16 @@
+{
+  "name": "@a11yw/tts-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional backend: cloud text-to-speech proxy and anonymous usage counts. Holds provider keys server-side. Runs on Node or as a Cloudflare Worker.",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/node.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/server.mjs && esbuild src/worker.ts --bundle --platform=neutral --format=esm --outfile=dist/worker.mjs",
+    "start": "node dist/server.mjs",
+    "dev": "pnpm build && TTS_PROVIDER=mock ALLOWED_ORIGINS=http://localhost:8080 node dist/server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "license": "MIT"
+}

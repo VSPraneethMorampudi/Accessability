@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- A government page with Bhashini's translation plugin, played by bhashini.js. ?still: without reloading. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test page: translated by Bhashini</title>
+    <link rel="stylesheet" href="site.css" />
+    <script src="/accessibility-widget/accessibility.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header>
+      <nav aria-label="Main"><a href="gov.html">Services</a></nav>
+      <div class="bhashini-plugin-container"></div>
+    </header>
+    <main id="main">
+      <h1 data-hi="राशन कार्ड" data-ta="குடும்ப அட்டை">Ration card</h1>
+      <p
+        data-hi="राशन कार्ड के लिए ऑनलाइन आवेदन करें। इसमें लगभग दस मिनट लगते हैं।"
+        data-ta="குடும்ப அட்டைக்கு இணையத்தில் விண்ணப்பிக்கவும். சுமார் பத்து நிமிடங்கள் ஆகும்."
+      >
+        Apply for a ration card online. It takes about ten minutes.
+      </p>
+      <div class="tall"></div>
+    </main>
+    <script src="bhashini.js"></script>
+  </body>
+</html>

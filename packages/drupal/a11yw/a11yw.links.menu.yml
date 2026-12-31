@@ -1,0 +1,5 @@
+a11yw.settings:
+  title: 'Accessibility widget'
+  description: 'Configure the visitor accessibility options panel.'
+  route_name: a11yw.settings
+  parent: system.admin_config_ui

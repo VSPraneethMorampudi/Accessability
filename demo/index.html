@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monsoon Watch (demo)</title>
+    <meta
+      name="description"
+      content="Monsoon Watch, the demo website of the accessibility widget."
+    />
+    <link rel="icon" href="img/drop.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="demo.css" />
+
+    <!-- The accessibility button: this one line is all a website needs. -->
+    <script src="../accessibility-widget/accessibility.js" data-translate="#lang"></script>
+
+    <script src="hi.js" defer></script>
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="drop" viewBox="-26 -36 52 76">
+        <path d="M0-34C10-16 24-2 24 14A24 24 0 0 1-24 14C-24-2-10-16 0-34Z" />
+      </symbol>
+      <symbol id="person" viewBox="0 0 256 256">
+        <path
+          d="M100,36a28,28,0,1,1,28,28A28,28,0,0,1,100,36ZM227.6,92.57A15.7,15.7,0,0,0,212,80H44a16,16,0,0,0-6.7,30.53l.06,0,53.89,23.73-21.92,83.3a16,16,0,0,0,7.9,20.91A15.83,15.83,0,0,0,84,240a16,16,0,0,0,14.44-9.06L128,180l29.58,51a16,16,0,0,0,29.07-13.35l-21.92-83.3,54-23.76A15.7,15.7,0,0,0,227.6,92.57Z"
+        />
+      </symbol>
+      <symbol id="play" viewBox="0 0 256 256">
+        <path
+          d="M234.49,111.07,90.41,22.94A20,20,0,0,0,60,39.87V216.13a20,20,0,0,0,30.41,16.93l144.08-88.13a19.82,19.82,0,0,0,0-33.86ZM84,208.85V47.15L216.16,128Z"
+        />
+      </symbol>
+      <symbol id="stop" viewBox="0 0 256 256">
+        <path
+          d="M200,36H56A20,20,0,0,0,36,56V200a20,20,0,0,0,20,20H200a20,20,0,0,0,20-20V56A20,20,0,0,0,200,36Zm-4,160H60V60H196Z"
+        />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#main" data-t="skip">Skip to main content</a>
+
+    <aside class="demo-bar" data-tl="bar.label" aria-label="About this demo">
+      <p data-t="bar.text">Demo: no warning on this page is real.</p>
+      <ul>
+        <li><a href="#try" data-t="bar.try">What to try</a></li>
+        <li><a href="#add" data-t="bar.add">Add it to your website</a></li>
+        <li>
+          <a href="../accessibility-widget/how-it-works.html" hreflang="en" data-t="bar.how"
+            >How it works, and why</a
+          >
+        </li>
+      </ul>
+    </aside>
+
+    <header class="top">
+      <a class="brand" href="#main">
+        <svg aria-hidden="true"><use href="#drop" /></svg>
+        <span data-t="brand">Monsoon Watch</span>
+      </a>
+      <nav data-tl="nav.label" aria-label="Main">
+        <ul>
+          <li><a href="#colours" data-t="nav.colours">Warnings</a></li>
+          <li><a href="#advice" data-t="nav.advice">Advice</a></li>
+          <li><a href="#rainfall" data-t="nav.rain">Rainfall</a></li>
+          <li><a href="#sirens" data-t="nav.sirens">Sirens</a></li>
+          <li><a href="#sms" data-t="nav.sms">SMS alerts</a></li>
+        </ul>
+      </nav>
+      <div class="top-tools">
+        <button type="button" id="lang" lang="hi">हिन्दी</button>
+        <a href="#statement" data-a11yw-open="main" data-t="nav.a11y">Accessibility</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="now" aria-labelledby="now-title">
+        <div class="now-text">
+          <h1 id="now-title" data-t="now.title">Very heavy rain in the south until 8 pm</h1>
+          <p class="lead" data-t="now.text">
+            Nadipur is on red. Telghat and Harapur are on orange.
+          </p>
+          <p class="time" data-t="now.time">Updated today at 10:15 am</p>
+
+          <div class="pick">
+            <label for="district" data-t="now.pick">Your district</label>
+            <span class="select"
+              ><select id="district"></select
+              ><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" /></svg
+            ></span>
+          </div>
+          <div class="result" id="result" aria-live="polite">
+            <p class="result-level"></p>
+            <p class="result-rain"></p>
+            <p class="result-do"></p>
+          </div>
+        </div>
+        <div class="now-map">
+          <svg class="map" viewBox="60 14 900 846" aria-hidden="true" focusable="false">
+            <g class="lines">
+              <path
+                d="M-547 -160l-1 15l25 30l-4 15l7 15l15 4l15 7l3-11l12-5l15-3l15 3l15-3l6-7l5-15l2-15l-13-15l-9-15M-378 -160l-7 12l0 4l15 5l2-6l0-15M-181 -160l6 2l23 13l10 15l-10 60l29 15l8 29l8-14l15-15l7-29l14 14l16 4l10 11l5 15l15 5l15-5l30 3l21-3l10-15l-17-15l1-15l-8-15l-2-15l3-15l3-15l4-9l5 9l10 5l14-5l-1-15M903 -160l-13 10l-2 20l-11 15l-2 2l-15 6l-9 7l-1 15l-5 11l-15 7l-15-14l-15-5l-10 16l-5 3l-15 0l-15 5l-15 10l-15 4l-58 23l-5 30l-12 16l-15-5l-15-1l-15 3l-10-13l-3-15l-2-2l-15 1l-15-1l-5 2l-8 15l13 9l15 1l8 5l1 15l-4 15l-5 4l-15 3l-5 8l8 15l-1 15l-8 15l1 30l-21 30l5 15l-3 15l10 15l13 60l-3 15l-11 9l-15 2l-15-9l-15-6l-15-2l-15-10l-15 3l-9 13l-6 13l-15-2l-5-11l5-14l10-16l5-6l15-6l15-2l2-16l-17-3l-15-5l-15-12l-15-17l-30-1l-15 4l-30 29l-4 5l4 15l6 15l9 10l15 4l15 1l28 30l3 15l6 15l-7 9l-7 21l-12 15l-11 10l-15 1l-15-3l-30 2l-15-2l-15-5l-45-1l-15 14l-15 0l-15-5l-12-11l-18-22l-15 4l-15 1l-30-5l-12 7l-17 15l-16 3l-15-5l-14-13l-16-18l-15-8l-15-11l-15-6l-15-10l-14-22l-5-15l-11-15l-4-15l-3-30l3-15l10-30l9-11l5-4l10-17l25-13l5-4l15-7l2-4l-2-5l-17-10l2-15l15-15l5-15l-2-15l-18-8l-15-13l-15 8l-30 7l-15-4l-15-8l-15-1l-14 4l-31 12l-15 1l-7-13l-1-15l-7-12l-15-14l-30 14l-15-11l-15 5l-10 18l-5 3l-15 0l-15-16l-30-2l-15-8l-15-21l-15-1l-15-3l-30 1l-15 5l-15 2l-8 10l-7 4l-15 2l-15 0l-25-36l3-15l-8-12l-15-6l-9 3l-3 30l7 15l-10 7l-6 8l-9 5l-15-8l-15 0l-14 3l-1 30l-15 4l-8 11l-10 60l0 15l-27 37l-12 8l4 15l-7 7l-18 38l0 15l-4 15l4 15l-7 15l-23 15l-12 12l-11 18l-13 30l-6 30l-7 15l4 15l-9 15l-33 25l-15 0l-15 6l-30 3l-12 11l-10 15l-14 15l-3 15l-13 15l-8 4l-15-2l-15-8l-12-9l1-15l-4-8M906 -160l2 15l5 15l7 3l6-3l9-9l3-6l12-8l15 3l15 5l15-7l12-8M1038 -160l0 15l2 7l30-11l13 19l17 13M-1000 -132l15-1l15-9l15 7l11 20l1 15l6 30l-2 15l-12 15l-4 15l11 15l2 15l-1 30l-4 15l-1 30l-7 19l-15 9l-15-1l-10 3l-5 4M1100 131l-15 6l-3 3l-5 15l-10 15l-27 23l-15-2l-15-6l-30 22l-30 4l-15 12l-30 13l-15 5l-6-11l-24-5l-8 5l-7 10l-15-4l-30-14l-15-12l-15-7l-15 2l-30-14l-15 1l-15 3l-6 5l-9 15l0 15l-3 15l-9 15l-1 15l-13 30l0 15l-4 12l-3 3l15 15l3 1l30-2l15-5l15-3l15 10l15 1l30 6l15 14l15 20l15 7l15 4l30 15l15 15l15 3l15-8l42 12l18 8l45-1l15 2l11 6l19 31l15 9l15-2M-1000 383l15-25l15 2l15 17l15 25l4 8l4 15l8 15l-8 15l-8 7l-15 5l-30-5l-10-7l-5-10M-1000 588l8 2l12 30l10 6l15-6l15-9l3-6l7-30l-3-15l1-15l7-6l15-2l45 16l15 3l15-2l12 6l33 41l7 19l8 12l5 3l10 12l5 18l10 8l30 15l15 3l7 4l12 15l5 15l6 8l15 11l15 3l15 15l30 9l15 0l15-5l15 8l15 5l8 6l7 15l15 4l15-1l18 12l27 10l9 20l9 30l12 10l15 2l9-12l6-16l15-1l16 2l8 15l-31 15l7 3l32 27l2 15l6 15l1 30l4 7l15-1l4-6l3-30l8-23l15-4l30-2l15-3l15-7l6-6l5-15l10-15l0-15l10-15l2-15l-4-15l1-5l16 5l3-30l5-15l6-6l15-8l15 1l30-3l13 16l7 30l7 15l18 12l18 33l12 12l15 7l30 1l15 7l15-1l15 2l15 8l15-9l15 0l6 3l15 15l12 15l29 15l18 30l6 30l-11 8l-7 7l5 15l-1 15M1100 669l-19 26l-10 30l-4 30l2 15l-2 15l-8 30l-5 15l-3 30l18 30l6 15l-7 15l2 6l15-1l15 8M430 1040l10-14l4-16l9-15l17-11l15 2l11 9l12 15l7 4l15 16l19 10M-55 -117l-20 17l5 4l18-4l3-15l-6-2M50 -16l-4 6l-3 15l7 13l15-10l4-18l-4-4l-15-2"
+              />
+              <path
+                d="M1100 -33l-15-8l-15 2l-15 18l-25 11l-5 6l-30 18l-15 4l-15 2l-15 1l-15-4l-15 0l-15 8l-45 4l-15 6l-30 0l-25-15l-5-8l-30-26l-19 19l-26 15l-9 15l5 15l-1 30l5 16l7 14l8 6l15 5l15 3l15 16l5 15l14 15l11 7l15 2l15-2l15 3l15 10l30-11l30-19l30-13l12-7l11-15l7-5l15-2l15 5l30-12l17-16l7-15l6-7l15-5l4-3l11-14M644 1040l-54-21l-15-3l-30-23l-15-16l-30-22l-15-9l-45 3l-15 7l-15 5l-6 4l-4 15l-5 6l-15-1l-15 8l-30 5l-15 5l-15-1l-15-5l-8-32l0-15l16-15l5-15l-13-10l-15-1l-15-11l-17-8l-43-10l-30-22l-15-2l-14-26l-16-1l-11-14l0-15l3-15l-7-16l-30-24l-15 1l-15 11l-15 5l-15-1l-15-9l-15-1l-15-11l-10-15l-5-30l-15-14l-15-5l-15-2l-30 17l-15 0l-15 4l-15 0l-15 7l-8 8l-7 15l-15 15l-15 29l-11 16l-4 9l-15 6l-15 3l-30-4l-15 7l-12-6l-8-30l-10-19l-15-2l-30 1l-15 9l-15-3l-15-7l-45-3l-30-10l-15-19l-15-3l-15 3l-15-12l-17-10l-13-15l-15-15l-15-8l-30-8l-15-9l-30-13l-6-7l-9-18l-10-12l-7-15l8-15l0-15l-18-15l-3-9l-15-19l-15 1l-5-18l1-15l4-9l9-6l3-45l7-15l16-15l9-30l-9-30l12-15l14-15l14-20l5-10l3-30l9-15l43-45l25-30l7-15l13-12l15-3l18-15l10-15l-14-15l15-15l16-3l15 2l3 1l12 18l15 4l15 10l3-2l0-15l16-15l11-7l15-6l15-1l15 2l30 11l30-2l15 1l15-2l15 2l4 2l26 35l15 5l15-6l30 7l45 1l15 12l6 6l8 15l12 15l7 15l6 30l-3 45l2 15l5 15l-6 30l8 40l14 20l16 13l15 8l15 4l15 9l9 11l6 13l15 14l15 4l45-9l15 3l15 9l15 14l30-2l15 1l15-4l15 2l15-1l15 6l15 1l15-3l15-5l30-4l15 5l15-2l15-10l15-7l30 0l30-7l30-21l12-27l4-15l14-10l15 9l30 4l14 12l31 10l15 4l30-3l15 2l15 7l15 4l15 0l30 8l22 13l8 2l30-1l15-6l15 3l15 10l17 7l13 10l40 20l50 10l30 14l30 19l15 3l11 14l4 15l15 20l36 25l6 15l-1 45l2 15l-1 15l-11 30l-8 30l0 30l-7 30l-20 45l-10 30l3 15l10 15l-1 15l-15 15l5 15l11 15l-3 15l-11 12l-7-12l-4-15l-4-4l-15 3l-15 18l-15 13l-10 15l-20 20l-15 1l-15 9l-10 15"
+              />
+              <path
+                d="M-385 109l-15 11l-30 14l-30 9l-45 20l-15-8l-30 6l-15 7l-15 3l-45 25l-15 22l-17 12l-7 15l-1 15l3 30l-5 45l-3 9l-15 25l-4 11l-3 15l-12 15l-8 15l-5 15l10 15l15 60l7 11l22 34l23 26l30 21l15 9l16 4l29 18l15-1l15 5l15-8l30 4l15 5l15 10l15 3l30 10l30 7l15-4l15 8l2 3l0 15l13 12l15 6l15-6l15 1l15-7l5-6l1-15l9-22l15-8l15-4l15 0l15-3l2-8l0-15l3-15l10-6l15-4l15 0l30-20l15-4l15 7l30 4l15-8l15-2l7-12l1-15l9-15l-9-15l-6-45l-11-15l-6-6l-15-11l-34-13l-26-16l-8-29l-9-15l-3-15l-5-15l-9-45l0-15l-7-15l-19-30l-2-15l-8-15l-12-30l-8-7l-30-8l-15-10l-15-3l-28-17l-32-13l-30-5l-15-4l-15 6M545 419l-15 6l-15 3l-15-1l-15 7l-9 6l0 15l-6 3l-15 0l-15-9l-15 1l-15 7l-15 4l-15-1l-26 10l-19 2l-30 8l-15 2l-30-5l-15 3l-15 7l-30 20l-30-7l-15 3l-15 0l-15 3l-13 9l14 15l-5 15l-4 30l-4 15l8 15l-9 30l17 30l0 15l11 19l11 26l4 19l11 11l4 15l15 28l15 10l30 14l30 4l8 4l7 7l15 6l30 1l15 10l30 11l15 3l15-4l15 3l15 15l45 20l15 9l45 34l45 29l60 28l30 1l15 8l15 2l30-6l15 5l15 0l30-9l45 0l15-4l15-16l22-18l23-15l15-17l30-17l15-16l15-26l6-14l2-15l4-15l14-30l11-30l3-15l-1-30l13-45l0-15l4-30l-3-15l-11-30l-27-28l-25-32l-19-15l-16-6l-15-10l-15 0l-60-20l-15-9l-15-13l-30-15l-15-3l-15 1l-15-3l-15-1l-45-8l-45-4l-30-6l-15 1l-15 4l-30-4"
+              />
+              <path
+                d="M-415 184l-16 16l-29 22l-17 8l-13 5l-15 2l-15 0l-15-15l-30 2l-15 4l-34 32l-8 30l-2 15l2 15l-5 30l3 15l-5 45l3 15l-7 15l-14 15l-6 15l3 15l7 15l12 15l36 24l60 23l15 2l15 9l15 4l22 13l8 10l15 1l13 4l17 15l15 3l15-3l30 3l15-3l45 4l15-8l13-11l12-15l5-3l15 1l21-28l24-19l15-1l15-7l2-3l6-15l-2-15l2-30l4-15l-2-15l-10-22l-12-38l0-15l-4-15l-1-15l3-15l-1-15l-7-15l-17-15l-12-15l-39-40l-15-5l-15-15l-15-9l-30-3l-15-10l-15-1l-15 4l-15-2l-15 1l-15 4M590 454l-15 4l-15 12l-15 4l-30 14l-15 2l-15 5l-30-1l-30-8l-15 6l-15 3l-15-1l-45 15l-15 8l-15 4l-15 3l-45 1l-15 4l-17 16l-8 15l-4 15l-12 15l-12 30l-3 30l0 15l12 45l7 15l18 30l4 15l15 17l15 5l30 2l15-1l30 9l30 5l15 5l15 12l30 8l21 13l15 15l9 7l45 27l30 25l15 8l15 12l15 7l45 19l15 4l30 3l30 6l30 1l15-3l15-1l15 3l30-3l30-7l15-7l15-12l15-16l18-13l13-15l29-25l18-20l12-23l15-37l8-15l4-15l3-45l5-30l2-30l-4-30l-20-45l-20-30l-23-20l-15-8l-75-29l-60-34l-60-11l-45-4l-15 0l-15-3l-30 1l-15 4l-15-2"
+              />
+              <path
+                d="M-385 259l-15 19l-15 5l-15 2l-7 5l-16 30l-7 6l-15 4l-15 0l-8 5l-7 8l-3 7l-3 15l0 15l6 16l12 14l17 15l8 15l-7 9l-12 6l12 9l15 2l30 10l15 25l15 2l15-12l15-7l15 11l15-5l15 4l15-6l5-3l5-15l5-30l15-10l15-1l4-4l18-30l-6-15l4-30l-6-15l-14-14l-15-1l-15-7l-10-8l-6-15l-14-9l-15-5l-23-16l-7-4l-15 3M650 483l-60 9l-45 15l-15 9l-45 16l-15 2l-15 6l-45 7l-30 22l-15 7l-60-1l-15 8l-15 1l-15 8l-12 13l-6 15l-3 15l1 15l2 30l4 15l7 15l7 7l14 8l20 15l56 21l15 0l15 8l17 16l13 7l19 8l36 30l20 21l15 10l34 29l41 26l30 16l30 8l60 8l30 1l15-2l15 0l15-1l15-4l45-16l15-8l29-28l23-30l31-30l7-10l22-50l6-30l2-45l-2-30l-3-15l-11-30l-17-30l-13-15l-29-24l-48-21l-42-22l-60-19l-15-4l-15-1l-60-1"
+              />
+              <path
+                d="M620 514l-30 7l-45 16l-15 10l-30 15l-15 7l-20 6l-22 15l-35 30l-5 15l-9 15l-6 15l-16 30l2 15l6 4l24 26l6 4l15 6l30 30l29 35l31 26l37 34l8 7l60 29l45 12l30 3l30 1l45-9l45-14l22-14l23-23l57-67l4-15l14-30l3-15l2-45l-7-30l-16-45l-24-30l-33-26l-33-19l-42-19l-15-5l-15-1l-30-9l-15-2l-60 1l-30 4"
+              />
+              <path
+                d="M605 541l-45 19l-55 30l-19 15l-14 15l-4 15l-1 15l-9 30l-1 15l3 30l15 30l25 35l15 14l21 26l24 26l15 12l30 15l30 12l30 8l30 0l15 2l45-4l45-16l15-10l45-38l29-37l11-15l6-15l7-30l0-15l3-30l-2-15l-11-30l-15-30l-11-15l-17-15l-60-33l-15-8l-15-4l-15-1l-30-7l-45-4l-45 2l-30 6"
+              />
+              <path
+                d="M635 559l-15 2l-45 16l-30 19l-23 24l-9 15l-7 15l-10 45l0 15l6 30l6 15l37 53l30 37l30 19l30 12l45 7l45 0l30-6l15-5l30-15l30-21l25-21l23-30l6-15l5-30l4-45l-3-15l-6-15l-24-45l-13-15l-17-11l-15-7l-45-18l-45-10l-45-5l-15 1l-30 4"
+              />
+              <path
+                d="M620 586l-30 11l-15 8l-18 15l-13 15l-14 30l-4 15l-2 30l1 15l10 30l10 19l42 56l33 20l15 6l45 6l15 1l30-1l45-13l30-15l30-20l15-14l18-30l5-15l4-45l-2-15l-9-30l-32-45l-14-12l-30-13l-30-10l-30-7l-60-2l-45 10"
+              />
+              <path
+                d="M635 605l-15 3l-15 7l-15 12l-21 23l-9 15l-7 15l-4 15l2 45l16 30l23 33l30 26l15 6l45 8l15 0l30-2l45-12l27-14l21-15l13-15l9-15l5-15l6-30l-1-15l-8-30l-7-15l-20-28l-15-12l-30-15l-45-14l-15-1l-30 2l-45 8"
+              />
+              <path
+                d="M665 619l-30 8l-18 8l-27 26l-15 26l-3 8l-1 15l3 30l6 15l10 17l25 28l20 13l15 6l30 5l45-3l45-12l17-9l17-15l12-15l6-15l7-30l-4-30l-10-21l-19-24l-41-25l-30-10l-15-1l-45 5"
+              />
+              <path
+                d="M710 635l-45 7l-15 5l-15 8l-15 13l-12 12l-10 15l-5 15l0 15l4 15l8 17l30 31l30 13l15 3l15-1l30-4l30-9l15-6l15-12l14-17l1-4l6-26l-1-15l-3-15l-9-15l-14-15l-24-18l-15-7l-30-5"
+              />
+            </g>
+            <g class="districts">
+              <path
+                class="l0"
+                data-district="himgiri"
+                d="M486 54l-17-4l-16-8l-21 0l-13-8l-14 2l-12-3l-9 6l-9 0l-9-3l-5 1l-9 6l-5 13l-7 8l-24 6l-3 3l-2 7l-2 0l-8-3l-5-7l-6-3l-5-1l-8 1l-6 3l-2 7l-3 3l-16 5l-12 12l-8 4l-9 9l-4 8l-5 19l-12 21l-7 8l-5 13l-3 3l-13 5l-9 6l-3 6l-1 5l11 1l33 15l13 14l9 3l24 0l5-4l5-7l8-4l12 3l9 0l12-3l9 0l9 3l9 0l21-15l5 1l17 13l5 1l33-12l27 3l3-15l-5-9l3-14l5-7l4-20l4-5l-2-8l0-12l10-8l6-12l7-8l21-9l8-7l2-4l-1-8l-9-6l-5-10z"
+              />
+              <path
+                class="l0"
+                data-district="salvan"
+                d="M669 96l-8-10l-8-4l-4-8l-25-17l-18 6l-21 0l-9-3l-9 0l-15 6l-21 0l-5-1l-7-5l-8 2l-17-7l-8-1l5 10l9 6l1 8l-2 4l-8 7l-21 9l-7 8l-6 12l-10 8l0 12l2 8l-4 5l-4 20l-5 7l-3 14l5 9l-3 15l15 0l9-3l12 6l21 0l20 1l8 10l6 3l5 1l8-2l9 9l8 4l14 1l10 8l20 7l9 0l-1-5l-7-5l-1-5l0-12l4-11l5-7l-3-12l1-11l10-14l9-6l1-17l4-8l19-26l3-9l9-12l7-5z"
+              />
+              <path
+                class="l0"
+                data-district="devkund"
+                d="M669 96l-7 5l-9 12l-3 9l-19 26l-4 8l-1 17l-9 6l-10 14l-1 11l3 12l-5 7l-4 11l0 12l1 5l7 5l1 5l16 14l15 6l28 2l6 3l22 17l15 0l6-2l9 2l6-3l12 0l17-7l10-8l0-9l6-15l-3-9l1-8l10-11l4-11l0-12l3-6l12-9l-9 0l-11-4l-17-10l-1-3l2-7l-4-11l-12-18l-19-8l-8-10l-25-11l-31-17z"
+              />
+              <path
+                class="l0"
+                data-district="jhiriya"
+                d="M159 204l-9 6l-6 0l-9-3l-5 1l-6 3l-29 52l-9 3l-6 12l-3 3l-7 2l-14 10l-6 6l-1 4l7 10l5 22l10 8l4 5l0 18l-5 10l-4 14l0 12l1 5l5 7l6 15l13 11l11 4l11 13l14 7l10 20l4 11l4 5l8 4l11-2l5 4l14 4l9-15l0-12l-2-6l3-11l5-7l1-17l9-9l4-8l11-7l4-8l11-4l14-13l0-24l3-9l0-15l3-9l0-9l-1-8l-7-17l2-11l-5-10l-11-4l-6-6l-7-11l-7-14l0-12l-13-14l-33-15l-11-1z"
+              />
+              <path
+                class="l0"
+                data-district="kesarpur"
+                d="M435 216l-27-3l-33 12l-5-1l-17-13l-5-1l-21 15l-9 0l-9-3l-9 0l-12 3l-9 0l-12-3l-8 4l-5 7l-5 4l-24 0l-9-3l0 12l7 14l7 11l6 6l11 4l5 10l-2 11l7 17l1 8l0 9l-3 9l0 15l-3 9l0 24l8 1l8 10l17 4l5-1l7-4l8 1l13-8l6 0l7 5l5 1l12 0l8-5l3 5l-4 9l3 5l11 4l9 0l6 3l12 0l6 3l6 0l10-5l26-7l1-8l7-5l10-20l0-6l-6-12l0-6l17-28l7-23l0-12l4-14l3-6l8-4l3-3l0-9l-6-9l0-12l-3-6l0-6l3-6l-21 0l-12-6l-9 3l-15 0z"
+              />
+              <path
+                class="l0"
+                data-district="aranyapur"
+                d="M609 261l-9 0l-20-7l-10-8l-14-1l-8-4l-9-9l-8 2l-5-1l-6-3l-8-10l-20-1l-3 6l0 6l3 6l0 12l6 9l0 9l-3 3l-8 4l-3 6l-4 14l0 12l-7 23l-17 28l0 6l6 12l0 6l-10 20l-7 5l-1 8l5 7l8 4l11-5l5 1l1 2l2 15l0 2l-18 12l-2 4l12-2l6 1l5-1l7 2l30 0l12-3l8 7l8 10l11 4l7-5l24-9l16-2l9-9l8-15l17 1l7-5l5-1l14-10l8-13l7-5l4-44l9-18l0-12l6-18l0-6l-22-17l-6-3l-28-2l-15-6l-16-14z"
+              />
+              <path
+                class="l0"
+                data-district="mohangarh"
+                d="M771 285l-10 8l-17 7l-12 0l-6 3l-9-2l-6 2l-15 0l0 6l-6 18l0 12l-9 18l-4 44l-7 5l-8 13l-14 10l-1 5l-12 21l-4 5l-12 6l-1 5l1 5l7 5l8 7l4 8l4 2l18 3l14-4l8-4l19-20l25-8l10-11l5 1l6-2l15 0l7-5l19-5l7-5l14 4l5 4l2 0l3-2l-10-8l-14-19l0-15l-3-9l6-12l0-6l-1-5l-5-7l0-6l0-9l3-6l-2-8l2-13l-2-4l-9-6l-13-26z"
+              />
+              <path
+                class="l0"
+                data-district="amraband"
+                d="M891 465l-5-10l-1-8l1-2l9-3l4-8l6-5l-2-2l-18 5l-5-1l-3-6l-5-19l-4-5l4-7l-6-6l-1-3l7-8l2-10l8-7l0-18l2-4l3-1l5 4l4 0l5-13l13-2l6-9l1-5l-4-8l-13-19l2-9l0-27l-5-7l-12-6l-5-4l-4-8l-2-10l-6-6l-17-1l-6-2l-12 5l-9 0l-5-4l-8-10l-11-1l-12 9l-3 6l0 12l-4 11l-10 11l-1 8l3 9l-6 15l0 9l13 26l9 6l2 4l-2 13l2 8l-3 6l0 9l0 6l5 7l1 5l0 6l-6 12l3 9l0 15l14 19l10 8l8 1l7 5l21 0l15 3l6 3l6 6l9 3z"
+              />
+              <path
+                class="l1"
+                data-district="chandrakot"
+                d="M252 393l-14 13l-11 4l-4 8l-11 7l-4 8l-9 9l-1 17l-5 7l-3 11l2 6l0 12l-9 15l4 5l10 2l10 5l9 0l5 4l4 8l0 12l4 8l7 8l9 6l0 4l-7 8l-1 11l6-2l5 6l4 2l12 0l6-2l8 1l5-7l9-6l23-10l5-7l3-1l12 6l1 8l3 3l14 4l10 5l13 2l18 12l11 1l12-6l8-25l5-4l7 1l3-3l1-14l3-6l-1-5l-13-5l-6-6l-4-23l7-11l9-3l4-8l1-5l-3-9l1-5l9-3l8-10l2-4l18-12l0-2l-2-15l-1-2l-5-1l-11 5l-8-4l-5-7l-26 7l-10 5l-6 0l-6-3l-12 0l-6-3l-9 0l-11-4l-3-5l4-9l-3-5l-8 5l-12 0l-5-1l-7-5l-6 0l-13 8l-8-1l-7 4l-5 1l-17-4l-8-10l-8-1z"
+              />
+              <path
+                class="l2"
+                data-district="harapur"
+                d="M648 429l-5 1l-7 5l-17-1l-8 15l-9 9l-16 2l-24 9l-7 5l-11-4l-8-10l-8-7l-12 3l-30 0l-7-2l-5 1l-6-1l-12 2l-8 10l-9 3l-1 5l3 9l-1 5l-4 8l-9 3l-7 11l4 23l6 6l13 5l1 5l-3 6l-1 14l-3 3l-7-1l-5 4l-8 25l6 15l-2 9l4 10l2 10l7 8l8 4l7 14l9 0l2-6l4-5l4-1l3 2l0 9l-5 4l-2 10l-4 7l2 6l0 9l5 1l7 4l12-2l11-4l8-7l6-3l10-2l10-5l11-1l14-7l24-21l12-3l7-11l8-7l11 2l12-3l8 1l0-3l-4-2l-1-5l-3-3l0-3l5-12l-2-6l0-6l6-15l-3-12l4-8l10-11l1-5l0-21l-7-5l-2-4l2-8l-2-10l-4-2l-4-8l-8-7l-7-5l-1-5l1-5l12-6l4-5l12-21l1-5z"
+              />
+              <path
+                class="l2"
+                data-district="telghat"
+                d="M891 465l-9-3l-6-6l-6-3l-15-3l-21 0l-7-5l-8-1l-3 2l-2 0l-5-4l-14-4l-7 5l-19 5l-7 5l-15 0l-6 2l-5-1l-10 11l-25 8l-19 20l-8 4l-14 4l-18-3l2 10l-2 8l2 4l7 5l0 21l-1 5l-10 11l-4 8l3 12l-6 15l0 6l2 6l-5 12l0 3l3 3l2-4l4-1l9 2l9-3l7 2l4 5l-2 5l1 5l7 5l2 7l5 7l0 9l-2 6l1 4l4 1l11-4l9 3l3 8l-1 8l7 11l29 13l17 28l0-12l-3-9l0-9l1-5l4-5l1-5l-4-5l-9-6l-2-7l0-9l5-13l7-2l15 3l23-1l23-16l13-2l5-7l13-5l6-9l9-3l4-5l23-10l17-10l13-2l9-6l4-14l0-30l2-4l8-4l1-4l-6-8l-7-2l-2-10l-7-8l-15-6l-11-7l-3-12l-5-10z"
+              />
+              <path
+                class="l3"
+                data-district="nadipur"
+                d="M759 744l-17-28l-29-13l-7-11l1-8l-3-8l-9-3l-11 4l-4-1l-1-4l2-6l0-9l-5-7l-2-7l-7-5l-1-5l2-5l-4-5l-7-2l-9 3l-9-2l-4 1l-2 4l1 5l4 2l0 3l-8-1l-12 3l-11-2l-8 7l-7 11l-12 3l-24 21l-14 7l-11 1l-10 5l-10 2l-6 3l-8 7l-11 4l-12 2l-7-4l-5-1l0 15l-6 15l0 24l-6 12l-3 3l3 3l24 0l12 5l8-1l9 3l7 5l11-2l12 12l11 7l6 3l10 2l6 3l6 12l11 4l4 8l8 7l38 16l13-2l5 1l7-7l19-2l13-5l7-5l4 0l8 4l10-3l15-15l17-10l7-11l4-8l-1-11l-7-11l3-10l5-10l0-6l-3-6z"
+              />
+              <path
+                class="l1"
+                data-district="palasgarh"
+                d="M417 600l-12 6l-11-1l-18-12l-13-2l-10-5l-14-4l-3-3l-1-8l-12-6l-3 1l-5 7l-23 10l-9 6l-5 7l-8-1l-6 2l-12 0l-4-2l-5-6l-6 2l-2 7l-4 1l-5 0l-3 5l-4 11l0 12l-6 12l1 8l15 15l6 3l6 0l6 6l8 13l19 8l11 1l9 3l3 3l1 7l4 0l5 4l5 16l10 5l5 7l0 9l-3 6l0 9l-4 8l9 2l5 7l6 3l5 1l8-1l6-3l9-15l2-16l10-14l7-2l4 5l5 1l15-6l5 1l12 6l2 10l16 20l1 5l3-3l6-12l0-24l6-15l0-15l0-9l-2-6l4-7l2-10l5-4l0-9l-3-2l-4 1l-4 5l-2 6l-9 0l-7-14l-8-4l-7-8l-2-10l-4-10l2-9l-6-15z"
+              />
+            </g>
+            <g class="rivers">
+              <path
+                d="M480 89l-2 9l2 2l-2 5l-9 7l-3 5l-2 7l-5 5l4 9l-1 9l-4 6l-3 19l-17 22l2 11l5 12l2 14l9 12l0 8l-2-1l4 7l1 16l2 6l9 9l5 12l3 15l14 27l0 17l3 15l6 1l4 3l1 6l3 3l15 7l-1 4l-5 6l2 4l1 9l2 1l11 16l4 8l3 4l6 2l20 4l5 4l8 11l6 4l6 7l7 1l4 6l8 4l17 6l4 4l3 10l-1 5l13 8l2-1l7 13l-2 4l2 4l7 4l10 15l6 24l-1 2l1 1l-1 6l3 14l-1 5l3 14l-1 13l5 10l7 23l-1 9l-5 14l-2 4l-7 5l-11 16l-1 11l-3 7l-5 3l-3 9l3 6l3 15l11 8l5 7l1 10l6 6l10 23l11 20l1 8l-3 7"
+              />
+              <path
+                d="M120 396l33-2l13 13l14 6l8 1l13 7l6 1l15-2l5 2l9 0l16-8l7-2l6-1l2 7l5 2l19-1l5 5l15 1l27 10l19 2l2 3l10 4l3 4l9 5l5-1l15 7l16 9l2 4l27 17l6-1l5 1l6-3l15-12l6-1l8 3l12-2l18 8l4-2l3-6l1 2l20 2l7-4l9 0l5 2l6 4l4 1l13 4l6-1"
+              />
+              <path
+                d="M834 303l0 4l2 3l4 17l-1 5l-6 4l1 11l-8 25l-11 13l-4 11l-5 4l-10 15l-10 9l-4 6l3 14l0 5l7 14l0 6l3 6l0 5l5 8l-2 2l-4 1l-2-2l-10 8l-9 16l-9 13l-15 11l-6 1l-1 4l-3 3l-16 4l-13-2l-2 2l-9 0l-3 5l-13 4l-15-6"
+              />
+            </g>
+            <clipPath id="wet">
+              <path
+                d="M252 393l-14 13l-11 4l-4 8l-11 7l-4 8l-9 9l-1 17l-5 7l-3 11l2 6l0 12l-9 15l4 5l10 2l10 5l9 0l5 4l4 8l0 12l4 8l7 8l9 6l0 4l-7 8l-1 11l6-2l5 6l4 2l12 0l6-2l8 1l5-7l9-6l23-10l5-7l3-1l12 6l1 8l3 3l14 4l10 5l13 2l18 12l11 1l12-6l8-25l5-4l7 1l3-3l1-14l3-6l-1-5l-13-5l-6-6l-4-23l7-11l9-3l4-8l1-5l-3-9l1-5l9-3l8-10l2-4l18-12l0-2l-2-15l-1-2l-5-1l-11 5l-8-4l-5-7l-26 7l-10 5l-6 0l-6-3l-12 0l-6-3l-9 0l-11-4l-3-5l4-9l-3-5l-8 5l-12 0l-5-1l-7-5l-6 0l-13 8l-8-1l-7 4l-5 1l-17-4l-8-10l-8-1zM648 429l-5 1l-7 5l-17-1l-8 15l-9 9l-16 2l-24 9l-7 5l-11-4l-8-10l-8-7l-12 3l-30 0l-7-2l-5 1l-6-1l-12 2l-8 10l-9 3l-1 5l3 9l-1 5l-4 8l-9 3l-7 11l4 23l6 6l13 5l1 5l-3 6l-1 14l-3 3l-7-1l-5 4l-8 25l6 15l-2 9l4 10l2 10l7 8l8 4l7 14l9 0l2-6l4-5l4-1l3 2l0 9l-5 4l-2 10l-4 7l2 6l0 9l5 1l7 4l12-2l11-4l8-7l6-3l10-2l10-5l11-1l14-7l24-21l12-3l7-11l8-7l11 2l12-3l8 1l0-3l-4-2l-1-5l-3-3l0-3l5-12l-2-6l0-6l6-15l-3-12l4-8l10-11l1-5l0-21l-7-5l-2-4l2-8l-2-10l-4-2l-4-8l-8-7l-7-5l-1-5l1-5l12-6l4-5l12-21l1-5zM891 465l-9-3l-6-6l-6-3l-15-3l-21 0l-7-5l-8-1l-3 2l-2 0l-5-4l-14-4l-7 5l-19 5l-7 5l-15 0l-6 2l-5-1l-10 11l-25 8l-19 20l-8 4l-14 4l-18-3l2 10l-2 8l2 4l7 5l0 21l-1 5l-10 11l-4 8l3 12l-6 15l0 6l2 6l-5 12l0 3l3 3l2-4l4-1l9 2l9-3l7 2l4 5l-2 5l1 5l7 5l2 7l5 7l0 9l-2 6l1 4l4 1l11-4l9 3l3 8l-1 8l7 11l29 13l17 28l0-12l-3-9l0-9l1-5l4-5l1-5l-4-5l-9-6l-2-7l0-9l5-13l7-2l15 3l23-1l23-16l13-2l5-7l13-5l6-9l9-3l4-5l23-10l17-10l13-2l9-6l4-14l0-30l2-4l8-4l1-4l-6-8l-7-2l-2-10l-7-8l-15-6l-11-7l-3-12l-5-10zM759 744l-17-28l-29-13l-7-11l1-8l-3-8l-9-3l-11 4l-4-1l-1-4l2-6l0-9l-5-7l-2-7l-7-5l-1-5l2-5l-4-5l-7-2l-9 3l-9-2l-4 1l-2 4l1 5l4 2l0 3l-8-1l-12 3l-11-2l-8 7l-7 11l-12 3l-24 21l-14 7l-11 1l-10 5l-10 2l-6 3l-8 7l-11 4l-12 2l-7-4l-5-1l0 15l-6 15l0 24l-6 12l-3 3l3 3l24 0l12 5l8-1l9 3l7 5l11-2l12 12l11 7l6 3l10 2l6 3l6 12l11 4l4 8l8 7l38 16l13-2l5 1l7-7l19-2l13-5l7-5l4 0l8 4l10-3l15-15l17-10l7-11l4-8l-1-11l-7-11l3-10l5-10l0-6l-3-6zM417 600l-12 6l-11-1l-18-12l-13-2l-10-5l-14-4l-3-3l-1-8l-12-6l-3 1l-5 7l-23 10l-9 6l-5 7l-8-1l-6 2l-12 0l-4-2l-5-6l-6 2l-2 7l-4 1l-5 0l-3 5l-4 11l0 12l-6 12l1 8l15 15l6 3l6 0l6 6l8 13l19 8l11 1l9 3l3 3l1 7l4 0l5 4l5 16l10 5l5 7l0 9l-3 6l0 9l-4 8l9 2l5 7l6 3l5 1l8-1l6-3l9-15l2-16l10-14l7-2l4 5l5 1l15-6l5 1l12 6l2 10l16 20l1 5l3-3l6-12l0-24l6-15l0-15l0-9l-2-6l4-7l2-10l5-4l0-9l-3-2l-4 1l-4 5l-2 6l-9 0l-7-14l-8-4l-7-8l-2-10l-4-10l2-9l-6-15z"
+              />
+            </clipPath>
+            <g clip-path="url(#wet)">
+              <path
+                class="rain"
+                d="M170 316l-11 38M36 796l-11 38M422 319l-7 24M288 799l-7 24M372 189l-8 30M238 669l-8 30M749 440l-10 34M615 920l-10 34M303 83l-8 27M169 563l-8 27M728 171l-6 23M594 651l-6 23M959 160l-7 24M825 640l-7 24M543 454l-10 35M409 934l-10 35M369 305l-9 31M235 785l-9 31M402 38l-9 32M268 518l-9 32M644 389l-8 28M510 869l-8 28M374 327l-10 35M240 807l-10 35M310 375l-11 41M176 855l-11 41M881 113l-11 40M747 593l-11 40M697 368l-8 27M563 848l-8 27M483 76l-8 30M349 556l-8 30M483 87l-11 39M349 567l-11 39M504 91l-8 29M370 571l-8 29M855 400l-9 31M721 880l-9 31M590 262l-8 28M456 742l-8 28M620 251l-10 34M486 731l-10 34M682 448l-9 31M548 928l-9 31M454 218l-10 37M320 698l-10 37M487 242l-11 40M353 722l-11 40M501 273l-10 35M367 753l-10 35M447 338l-8 27M313 818l-8 27M865 408l-7 25M731 888l-7 25M709 38l-9 31M575 518l-9 31M463 71l-10 36M329 551l-10 36M709 479l-9 31M575 959l-9 31M313 255l-10 37M179 735l-10 37M657 459l-8 27M523 939l-8 27M222 100l-8 29M88 580l-8 29M236 330l-8 29M102 810l-8 29M545 428l-10 37M411 908l-10 37M908 6l-7 25M774 486l-7 25M748 236l-11 38M614 716l-11 38M808 371l-9 31M674 851l-9 31M277 101l-11 38M143 581l-11 38M225 275l-10 35M91 755l-10 35M561 179l-6 22M427 659l-6 22M231 65l-9 33M97 545l-9 33M763 96l-11 40M629 576l-11 40M675 209l-8 27M541 689l-8 27M816 195l-11 41M682 675l-11 41M977 239l-10 37M843 719l-10 37M975 109l-11 41M841 589l-11 41M838 375l-10 37M704 855l-10 37M958 21l-10 36M824 501l-10 36M879 125l-9 31M745 605l-9 31M445 387l-10 35M311 867l-10 35M1029 286l-7 25M895 766l-7 25M715 123l-7 24M581 603l-7 24M183 115l-8 30M49 595l-8 30M984 8l-7 25M850 488l-7 25M607 64l-10 36M473 544l-10 36M804 25l-10 35M670 505l-10 35M538 221l-11 38M404 701l-11 38M476 397l-8 27M342 877l-8 27M751 440l-8 28M617 920l-8 28M813 126l-6 23M679 606l-6 23M736 124l-7 24M602 604l-7 24M512 261l-8 27M378 741l-8 27M432 171l-9 33M298 651l-9 33M172 42l-11 38M38 522l-11 38M438 363l-7 25M304 843l-7 25M339 59l-9 31M205 539l-9 31M609 449l-10 37M475 929l-10 37M390 214l-10 36M256 694l-10 36M662 248l-6 23M528 728l-6 23M930 184l-7 26M796 664l-7 26M728 166l-10 34M594 646l-10 34M173 256l-10 36M39 736l-10 36M252 206l-10 34M118 686l-10 34M442 156l-9 33M308 636l-9 33M552 162l-8 30M418 642l-8 30M1028 280l-8 29M894 760l-8 29M557 345l-10 36M423 825l-10 36M386 454l-7 24M252 934l-7 24M368 278l-9 33M234 758l-9 33M520 95l-8 29M386 575l-8 29M199 396l-6 23M65 876l-6 23M1026 369l-7 25M892 849l-7 25M240 1l-6 22M106 481l-6 22M915 306l-10 34M781 786l-10 34M246 198l-8 30M112 678l-8 30M193 87l-9 33M59 567l-9 33M293 227l-8 30M159 707l-8 30M875 71l-6 23M741 551l-6 23M228 195l-11 41M94 675l-11 41M824 354l-11 41M690 834l-11 41M468 221l-8 30M334 701l-8 30M931 441l-7 24M797 921l-7 24M523 466l-6 23M389 946l-6 23M995 440l-7 26M861 920l-7 26"
+              />
+            </g>
+            <g class="names">
+              <g class="n0" transform="translate(326 146)">
+                <text data-t="d.himgiri">Himgiri</text>
+              </g>
+              <g class="n0" transform="translate(542 137)"><text data-t="d.salvan">Salvan</text></g>
+              <g class="n0" transform="translate(698 218)">
+                <text data-t="d.devkund">Devkund</text>
+              </g>
+              <g class="n0" transform="translate(158 317)">
+                <text data-t="d.jhiriya">Jhiriya</text>
+              </g>
+              <g class="n0" transform="translate(365 299)">
+                <text data-t="d.kesarpur">Kesarpur</text>
+              </g>
+              <g class="n0" transform="translate(572 368)">
+                <text data-t="d.aranyapur">Aranyapur</text>
+              </g>
+              <g class="n0" transform="translate(735 399)">
+                <text data-t="d.mohangarh">Mohangarh</text>
+              </g>
+              <g class="n0" transform="translate(840 285)">
+                <text data-t="d.amraband">Amraband</text>
+              </g>
+              <g class="n1" transform="translate(318 507)">
+                <text data-t="d.chandrakot">Chandrakot</text>
+                <use href="#drop" x="-11" y="8" width="22" height="28" />
+              </g>
+              <g class="n2" transform="translate(545 536)">
+                <text data-t="d.harapur">Harapur</text>
+                <use href="#drop" x="-24" y="8" width="22" height="28" />
+                <use href="#drop" x="2" y="8" width="22" height="28" />
+              </g>
+              <g class="n2" transform="translate(789 591)">
+                <text data-t="d.telghat">Telghat</text>
+                <use href="#drop" x="-24" y="8" width="22" height="28" />
+                <use href="#drop" x="2" y="8" width="22" height="28" />
+              </g>
+              <g class="n3" transform="translate(582 741)">
+                <text data-t="d.nadipur">Nadipur</text>
+                <use href="#drop" x="-37" y="8" width="22" height="28" />
+                <use href="#drop" x="-11" y="8" width="22" height="28" />
+                <use href="#drop" x="15" y="8" width="22" height="28" />
+              </g>
+              <g class="n1" transform="translate(327 649)">
+                <text data-t="d.palasgarh">Palasgarh</text>
+                <use href="#drop" x="-11" y="8" width="22" height="28" />
+              </g>
+            </g>
+          </svg>
+          <p class="aid">
+            <button type="button" data-a11yw-open="colour">
+              <svg aria-hidden="true"><use href="#person" /></svg
+              ><span data-t="aid.colour">Colours hard to tell apart?</span>
+            </button>
+          </p>
+        </div>
+      </section>
+
+      <section class="news" aria-labelledby="news-title">
+        <h2 id="news-title" data-t="news.title">Latest</h2>
+        <div class="ticker">
+          <div class="ticker-run">
+            <ul>
+              <li>
+                <time datetime="10:05">10:05</time>
+                <span data-t="news.1">Telghat bridge is closed. Use the Harapur road.</span>
+              </li>
+              <li>
+                <time datetime="09:40">9:40</time>
+                <span data-t="news.2">Schools in Nadipur stay closed today.</span>
+              </li>
+              <li>
+                <time datetime="09:15">9:15</time>
+                <span data-t="news.3"
+                  >The Sona river is 60 cm above the danger mark at Nadipur.</span
+                >
+              </li>
+              <li>
+                <time datetime="08:30">8:30</time>
+                <span data-t="news.4"
+                  >Relief camps are open at Nadipur town hall and Telghat college.</span
+                >
+              </li>
+              <li>
+                <time datetime="07:50">7:50</time>
+                <span data-t="news.5">Lightning is likely in the northern hills after 4 pm.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <button type="button" id="news-stop" data-t="news.stop">Stop and show all</button>
+      </section>
+
+      <section class="wrap" id="colours" aria-labelledby="colours-title">
+        <h2 id="colours-title" data-t="colours.title">More drops, more danger</h2>
+        <ol class="scale">
+          <li class="l0">
+            <span class="drops" data-drops="0"></span>
+            <strong data-t="lv.0.name">No warning</strong>
+            <span class="scale-do"
+              ><b data-t="lv.0">Green</b>
+              <span data-t="lv.0.do">Carry on as usual and check again tomorrow.</span></span
+            >
+          </li>
+          <li class="l1">
+            <span class="drops" data-drops="1"></span>
+            <strong data-t="lv.1.name">Be updated</strong>
+            <span class="scale-do"
+              ><b data-t="lv.1">Yellow</b>
+              <span data-t="lv.1.do">Follow the news. Charge your phone and torch.</span></span
+            >
+          </li>
+          <li class="l2">
+            <span class="drops" data-drops="2"></span>
+            <strong data-t="lv.2.name">Be prepared</strong>
+            <span class="scale-do"
+              ><b data-t="lv.2">Orange</b>
+              <span data-t="lv.2.do"
+                >Pack medicines, papers and drinking water. Put off journeys that can wait.</span
+              ></span
+            >
+          </li>
+          <li class="l3">
+            <span class="drops" data-drops="3"></span>
+            <strong data-t="lv.3.name">Take action</strong>
+            <span class="scale-do"
+              ><b data-t="lv.3">Red</b>
+              <span data-t="lv.3.do"
+                >Go to higher ground. Keep away from rivers, drains and bridges.</span
+              ></span
+            >
+          </li>
+        </ol>
+      </section>
+
+      <article class="advice" id="advice" aria-labelledby="advice-title">
+        <figure>
+          <picture>
+            <source
+              media="(max-width: 700px)"
+              srcset="img/rain-over-river-small.webp"
+              width="900"
+              height="640"
+            />
+            <img
+              src="img/rain-over-river.webp"
+              width="1800"
+              height="900"
+              loading="lazy"
+              data-talt="advice.alt"
+              alt="Rain falls from a dark cloud over a wide river. A broken wooden jetty stands at the bank."
+            />
+          </picture>
+          <figcaption data-t="advice.caption">
+            Rain you can see across the water can reach you within minutes.
+          </figcaption>
+        </figure>
+        <div class="wrap split">
+          <div class="split-head">
+            <h2 id="advice-title" data-t="advice.title">When heavy rain is on the way</h2>
+            <p class="lead" data-t="advice.text">
+              Many flood deaths happen on roads, when people try to cross moving water. These steps
+              keep you away from it.
+            </p>
+            <p class="call">
+              <span data-t="advice.now">In danger now?</span>
+              <a href="tel:112" data-t="advice.call">Call 112</a>
+            </p>
+            <p class="aid">
+              <button type="button" data-a11yw-open="reading">
+                <svg aria-hidden="true"><use href="#person" /></svg
+                ><span data-t="aid.reading">Too much to read?</span>
+              </button>
+            </p>
+          </div>
+          <div class="split-body">
+            <h3 data-t="before.title">Before the rain</h3>
+            <ul>
+              <li data-t="before.1">
+                Find out which building near you stands on high ground, and walk there once.
+              </li>
+              <li data-t="before.2">
+                Put identity papers, medicines and a phone charger in one waterproof bag.
+              </li>
+              <li data-t="before.3">
+                Clear leaves and rubbish from the drain in front of your house.
+              </li>
+              <li data-t="before.4">Move cattle and stored grain to a raised place.</li>
+            </ul>
+            <h3 data-t="during.title">While it rains</h3>
+            <ul>
+              <li data-t="during.1">
+                Never walk or drive through moving water. Fifteen centimetres can knock an adult
+                over.
+              </li>
+              <li data-t="during.2">
+                If thunder follows a flash within 30 seconds, go indoors. Stay there until 30
+                minutes after the last thunder.
+              </li>
+              <li data-t="during.3">Keep away from electric poles, windows and single trees.</li>
+              <li data-t="during.4">
+                If water enters the house, switch off the mains, but only while your hands and feet
+                are dry.
+              </li>
+            </ul>
+            <h3 data-t="after.title">After the rain</h3>
+            <ul>
+              <li data-t="after.1">Wait for the all-clear before you go home.</li>
+              <li data-t="after.2">Boil drinking water for at least one minute.</li>
+              <li data-t="after.3">Stay clear of fallen wires and tell the electricity office.</li>
+              <li data-t="after.4">
+                Take photos of the damage before you repair it. You need them to claim compensation.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <section class="rainfall" id="rainfall" aria-labelledby="rain-title">
+        <div class="wrap split">
+          <div class="split-head">
+            <h2 id="rain-title" data-t="rain.title">Rain since yesterday</h2>
+            <p class="lead" data-t="rain.text">Measured in the 24 hours to 8:30 this morning.</p>
+          </div>
+          <div class="split-body">
+            <table role="table">
+              <caption class="sr-only" data-t="rain.caption">
+                Warning level and rain in 24 hours for every district
+              </caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col" data-t="rain.district">District</th>
+                  <th role="columnheader" scope="col" data-t="rain.warning">Warning</th>
+                  <th role="columnheader" scope="col" data-t="rain.mm">Rain, mm</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup" id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap split sirens" id="sirens" aria-labelledby="sirens-title">
+        <div>
+          <h2 id="sirens-title" data-t="sirens.title">Know the three sirens</h2>
+          <p class="lead" data-t="sirens.text">
+            Each warning has its own siren. The line shows how the tone goes up and down.
+          </p>
+          <ul class="siren-list">
+            <li>
+              <svg viewBox="0 0 240 64" aria-hidden="true">
+                <path d="M7.9 29H27.7M40.7 29H60.5M123.9 29H143.7M156.7 29H176.6" />
+                <path class="playhead" d="M4 2V62" />
+              </svg>
+              <p data-t="sirens.1">Two short beeps, then a pause</p>
+              <button type="button" data-siren="1"></button>
+              <audio
+                src="media/siren-1.wav"
+                preload="none"
+                data-tl="lv.1.siren"
+                aria-label="Yellow siren"
+              ></audio>
+            </li>
+            <li>
+              <svg viewBox="0 0 240 64" aria-hidden="true">
+                <path
+                  d="M4 28H33L33.5 46H62L62.5 28H91L91.5 46H120L120.5 28H149L149.5 46H178L178.5 28H207L207.5 46H236"
+                />
+                <path class="playhead" d="M4 2V62" />
+              </svg>
+              <p data-t="sirens.2">High and low, one after the other</p>
+              <button type="button" data-siren="2"></button>
+              <audio
+                src="media/siren-2.wav"
+                preload="none"
+                data-tl="lv.2.siren"
+                aria-label="Orange siren"
+              ></audio>
+            </li>
+            <li>
+              <svg viewBox="0 0 240 64" aria-hidden="true">
+                <path
+                  d="M4 57L21.4 46L38.8 31L60.1 9L62 13L81.3 57L96.8 48L114.2 33L137.4 9L158.7 57L172.2 49L189.6 35L214.7 9L236 57"
+                />
+                <path class="playhead" d="M4 2V62" />
+              </svg>
+              <p data-t="sirens.3">Climbs slowly and falls fast, again and again</p>
+              <button type="button" data-siren="3"></button>
+              <audio
+                src="media/siren-3.wav"
+                preload="none"
+                data-tl="lv.3.siren"
+                aria-label="Red siren"
+              ></audio>
+            </li>
+          </ul>
+          <p class="aid">
+            <button type="button" data-a11yw-open="audio">
+              <svg aria-hidden="true"><use href="#person" /></svg
+              ><span data-t="aid.audio">Can't hear the siren?</span>
+            </button>
+          </p>
+        </div>
+        <div class="film">
+          <h3 id="film-title" data-t="film.title">The four colours in 24 seconds</h3>
+          <video
+            id="film"
+            controls
+            preload="none"
+            width="960"
+            height="540"
+            poster="img/film-poster.webp"
+            aria-labelledby="film-title"
+            aria-describedby="film-text"
+          >
+            <source src="media/warning-colours.webm" type="video/webm" />
+          </video>
+          <p id="film-text" data-t="film.text">
+            The film shows the same information as the list of colours above. It has rain and siren
+            sounds, captions and no speech.
+          </p>
+        </div>
+      </section>
+
+      <section class="sms" id="sms" aria-labelledby="sms-title">
+        <div class="wrap split">
+          <div class="split-head">
+            <h2 id="sms-title" data-t="sms.title">Get warnings by SMS</h2>
+            <p class="lead" data-t="sms.text">Free on every phone, also without internet.</p>
+          </div>
+          <form class="split-body" id="form" novalidate>
+            <div class="field">
+              <label for="phone" data-t="sms.phone">Mobile number</label>
+              <p class="hint" id="phone-hint" data-t="sms.hint">10 digits, without +91</p>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                maxlength="14"
+                aria-describedby="phone-hint phone-error"
+              />
+              <p class="error" id="phone-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="sms-district" data-t="sms.district">District</label>
+              <span class="select"
+                ><select id="sms-district" name="district"></select
+                ><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" /></svg
+              ></span>
+            </div>
+            <fieldset class="field">
+              <legend data-t="sms.lang">Language of the messages</legend>
+              <label class="choice"
+                ><input type="radio" name="lang" value="hi" checked />
+                <span lang="hi">हिन्दी</span></label
+              >
+              <label class="choice"
+                ><input type="radio" name="lang" value="en" /> <span lang="en">English</span></label
+              >
+            </fieldset>
+            <button type="submit" data-t="sms.send">Send me warnings</button>
+            <p class="done" id="sms-done" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="wrap split" id="try" aria-labelledby="try-title">
+        <div class="split-head">
+          <h2 id="try-title" data-t="try.title">What to try on this page</h2>
+          <p class="lead" data-t="try.text">
+            Every setting works at once and stays on this device. These buttons open the panel in
+            the right place.
+          </p>
+        </div>
+        <ul class="split-body tries">
+          <li>
+            <p data-t="try.1">The news line never stands still.</p>
+            <button type="button" data-a11yw-open="main" data-t="try.1.go">
+              Stop moving content
+            </button>
+          </li>
+          <li>
+            <p data-t="try.2">The warning colours look alike.</p>
+            <button type="button" data-a11yw-open="colour" data-t="try.2.go">
+              Pick a colour filter
+            </button>
+          </li>
+          <li>
+            <p data-t="try.3">There is a lot of text.</p>
+            <button type="button" data-a11yw-open="reading" data-t="try.3.go">
+              Open reading help
+            </button>
+          </li>
+          <li>
+            <p data-t="try.4">The letters swim together.</p>
+            <button type="button" data-a11yw-open="text" data-t="try.4.go">
+              Change font and spacing
+            </button>
+          </li>
+          <li>
+            <p data-t="try.5">The siren can't be heard.</p>
+            <button type="button" data-a11yw-open="audio" data-t="try.5.go">
+              Show an alert when sound plays
+            </button>
+          </li>
+          <li>
+            <p data-t="try.6">Buttons are too small to hit.</p>
+            <button type="button" data-a11yw-open="navigation" data-t="try.6.go">
+              Make buttons bigger
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="add" id="add" aria-labelledby="add-title">
+        <div class="wrap">
+          <h2 id="add-title" data-t="add.title">Add it to your website</h2>
+          <ol class="steps">
+            <li><p data-t="add.1">Copy the folder “accessibility-widget” into your website.</p></li>
+            <li>
+              <p data-t="add.2">
+                Paste this line just before &lt;/head&gt;. On most websites one header file is used
+                by every page.
+              </p>
+              <pre
+                id="line"
+                tabindex="0"
+                role="region"
+                data-tl="add.line"
+                aria-label="The line to paste"
+              ><code></code></pre>
+              <p class="copy">
+                <button type="button" id="copy" data-t="add.copy">Copy this line</button>
+                <span id="copied" role="status"></span>
+              </p>
+            </li>
+            <li><p data-t="add.3">Open your website. The button is in the bottom corner.</p></li>
+          </ol>
+
+          <form class="options" id="options" aria-labelledby="options-title">
+            <h3 id="options-title" data-t="opt.title">Fit it to your website</h3>
+            <p data-t="opt.text">
+              All of this is optional. The button on this page changes with it.
+            </p>
+            <div class="field">
+              <label for="o-colour" data-t="opt.colour">Button colour</label>
+              <input
+                id="o-colour"
+                name="accent"
+                type="color"
+                value="#0b5fff"
+                aria-describedby="o-colour-error"
+              />
+              <p class="error" id="o-colour-error" role="status"></p>
+            </div>
+            <fieldset class="field">
+              <legend data-t="opt.side">Corner</legend>
+              <label class="choice"
+                ><input type="radio" name="side" value="left" />
+                <span data-t="opt.left">Bottom left</span></label
+              >
+              <label class="choice"
+                ><input type="radio" name="side" value="right" checked />
+                <span data-t="opt.right">Bottom right</span></label
+              >
+            </fieldset>
+            <div class="field">
+              <label for="o-folder" data-t="opt.folder">Where the folder is on your website</label>
+              <input
+                id="o-folder"
+                name="folder"
+                type="text"
+                value="/accessibility-widget/"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label for="o-statement" data-t="opt.statement"
+                >Address of your accessibility statement</label
+              >
+              <input
+                id="o-statement"
+                name="statement"
+                type="text"
+                placeholder="/accessibility"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              />
+            </div>
+            <div class="field wide">
+              <label class="choice"
+                ><input type="checkbox" name="gov" aria-describedby="o-gov-hint" />
+                <span data-t="opt.gov">This is a government website</span></label
+              >
+              <p class="hint" id="o-gov-hint" data-t="opt.gov.hint">
+                On pages that don't say their language, the panel opens in Hindi. Analytics and
+                voice commands stay off.
+              </p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap split">
+        <section id="statement" aria-labelledby="statement-title" tabindex="-1">
+          <h2 id="statement-title" data-t="st.title">Accessibility statement</h2>
+          <p data-t="st.1">
+            This page is built to work without the accessibility button: with a keyboard, a screen
+            reader, large text and a narrow screen. The button adds personal choices on top. It does
+            not repair a website that is hard to use.
+          </p>
+          <p data-t="st.2">
+            The page is checked with automated tests. People with disabilities have not tested it
+            yet.
+          </p>
+        </section>
+        <section aria-labelledby="credits-title">
+          <h2 id="credits-title" data-t="cr.title">Credits</h2>
+          <p>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Cumulonimbus_cloud_over_the_Sundarbans,_West_Bengal,_India_05.jpg"
+              data-t="cr.photo"
+              >Photo by Kingshuk Mondal, CC BY 4.0, cropped</a
+            >
+          </p>
+          <p data-t="cr.rest">
+            The map, the sirens and the film were made for this demo. The font is Anek by Ek Type,
+            under the SIL Open Font License.
+          </p>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>

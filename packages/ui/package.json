@@ -1,0 +1,19 @@
+{
+  "name": "@a11yw/ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Trigger, panel, page-structure dialog and reading player, rendered in a Shadow DOM. Vanilla TS.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@a11yw/core": "workspace:*",
+    "@a11yw/features": "workspace:*"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@a11yw/locales": "workspace:*"
+  }
+}

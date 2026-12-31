@@ -1,0 +1,6 @@
+name: 'Accessibility Widget (A11yW)'
+type: module
+description: 'Lets visitors adjust text size, contrast, spacing, fonts, motion and reading aids. A user-preference layer, not a compliance fix.'
+core_version_requirement: ^10 || ^11
+package: Accessibility
+configure: a11yw.settings

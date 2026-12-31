@@ -1,0 +1,31 @@
+{%- comment -%}
+  App embed: one toggle in Theme editor → App embeds. Files are served from the app's own
+  extension assets (Shopify CDN). Config goes in data attributes, escaped; no inline script.
+{%- endcomment -%}
+<script src="{{ 'a11yw-loader.js' | asset_url }}" data-font-base="{{ 'a11yw-loader.js' | asset_url | split: 'a11yw-loader.js' | first }}"></script>
+<script
+  src="{{ 'a11yw.js' | asset_url }}"
+  defer
+  data-preset="commercial"
+  data-languages="{{ block.settings.languages | escape }}"
+  data-side="{{ block.settings.side | escape }}"
+  data-bottom="{{ block.settings.bottom }}"
+  {%- if block.settings.statement_url != blank %} data-statement-url="{{ block.settings.statement_url | escape }}"{% endif %}
+  {%- if block.settings.accent != blank %} data-accent="{{ block.settings.accent | escape }}"{% endif %}
+  data-lang="{{ request.locale.iso_code | split: '-' | first | escape }}"
+></script>
+
+{% schema %}
+{
+  "name": "Accessibility options",
+  "target": "head",
+  "settings": [
+    { "type": "select", "id": "side", "label": "Button position", "default": "right",
+      "options": [ { "value": "right", "label": "Bottom right" }, { "value": "left", "label": "Bottom left" } ] },
+    { "type": "range", "id": "bottom", "label": "Distance from bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 24 },
+    { "type": "text", "id": "languages", "label": "Languages (comma-separated)", "default": "en,hi" },
+    { "type": "url", "id": "statement_url", "label": "Accessibility statement page" },
+    { "type": "color", "id": "accent", "label": "Accent colour (needs 4.5:1 contrast with white)" }
+  ]
+}
+{% endschema %}

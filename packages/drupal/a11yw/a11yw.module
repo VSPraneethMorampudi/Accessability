@@ -1,0 +1,60 @@
+<?php
+
+/**
+ * @file
+ * Attaches the accessibility widget to front-end pages.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_page_attachments().
+ */
+function a11yw_page_attachments(array &$attachments) {
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    return;
+  }
+  $config = \Drupal::config('a11yw.settings');
+  $disabled = array_values(array_filter((array) $config->get('disabled')));
+
+  $settings = [
+    'preset' => $config->get('preset') === 'gov' ? 'gov' : 'commercial',
+    'languages' => array_values((array) $config->get('languages')) ?: ['en'],
+    'position' => [
+      'side' => $config->get('side') === 'left' ? 'left' : 'right',
+      'bottom' => (int) $config->get('bottom'),
+      'sideOffset' => (int) $config->get('side_offset'),
+    ],
+    'shortcut' => $config->get('shortcut') ? 'Alt+Shift+A' : FALSE,
+  ];
+  foreach (['statementUrl' => 'statement_url', 'reportUrl' => 'report_url', 'exclude' => 'exclude'] as $key => $field) {
+    if ($value = $config->get($field)) {
+      $settings[$key] = $value;
+    }
+  }
+  if ($accent = $config->get('accent')) {
+    $settings['theme'] = ['accent' => $accent];
+  }
+  $features = array_fill_keys($disabled, FALSE);
+  if ($tts = $config->get('tts_endpoint')) {
+    $features['readAloud'] = ['engine' => 'cloud', 'endpoint' => $tts];
+  }
+  if ($features) {
+    $settings['features'] = $features;
+  }
+
+  $attachments['#attached']['library'][] = 'a11yw/loader';
+  $attachments['#attached']['library'][] = 'a11yw/widget';
+  $attachments['#attached']['drupalSettings']['a11yw'] = $settings;
+  $attachments['#cache']['tags'][] = 'config:a11yw.settings';
+}
+
+/**
+ * Implements hook_help().
+ */
+function a11yw_help($route_name, RouteMatchInterface $route_match) {
+  if ($route_name === 'help.page.a11yw') {
+    return '<p>' . t('Lets visitors adjust how pages look and sound. It does not make a site WCAG or GIGW compliant; describe it in your accessibility statement as an optional aid.') . '</p>';
+  }
+  return NULL;
+}

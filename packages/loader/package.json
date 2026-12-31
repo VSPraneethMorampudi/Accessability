@@ -1,0 +1,14 @@
+{
+  "name": "@a11yw/loader",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small blocking <head> scripts that re-apply saved settings before first paint: a11yw-loader.js, and accessibility.js, which also loads the widget.",
+  "type": "module",
+  "scripts": {
+    "build": "vite build && vite build --mode start"
+  },
+  "devDependencies": {
+    "@a11yw/core": "workspace:*"
+  },
+  "license": "MIT"
+}

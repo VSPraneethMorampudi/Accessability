@@ -1,0 +1,21 @@
+{
+  "name": "@a11yw/angular",
+  "version": "0.1.0",
+  "description": "Angular (19+) standalone provider, service and component for the Universal Accessibility Widget.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "echo \"Build with ng-packagr in an Angular workspace: see README\""
+  },
+  "peerDependencies": {
+    "@angular/common": ">=19",
+    "@angular/core": ">=19"
+  },
+  "dependencies": {
+    "@a11yw/widget": "workspace:*"
+  },
+  "license": "MIT"
+}

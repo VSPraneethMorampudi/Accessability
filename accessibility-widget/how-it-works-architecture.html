@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How the accessibility button is built, and why</title>
+    <meta
+      name="description"
+      content="The parts of the accessibility button, what passes between them, and the decisions behind it."
+    />
+    <link rel="stylesheet" href="how-it-works.css" />
+    <script src="accessibility.js" data-about-url="false" data-exclude=".pic,.slot"></script>
+  </head>
+  <body>
+    <!-- The icons are the ones in the panel: Phosphor Icons, MIT License, see LICENSES.txt. -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="arrow" viewBox="0 0 64 16">
+        <path
+          d="M2 8H61M53 2l8 6-8 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-person" viewBox="0 0 256 256">
+        <path
+          d="M100 36a28 28 0 1 1 28 28 28 28 0 0 1-28-28m128 57a16 16 0 0 0-16-13H44a16 16 0 0 0-7 31l54 23-22 84a16 16 0 0 0 8 20l7 2a16 16 0 0 0 14-9l30-51 30 51a16 16 0 0 0 29-13l-22-84 54-23a16 16 0 0 0 9-18"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 256 256">
+        <path
+          d="M234 111 90 23a20 20 0 0 0-30 17v176a20 20 0 0 0 30 17l144-88a20 20 0 0 0 0-34M84 209V47l132 81Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="i-undo" viewBox="0 0 256 256">
+        <path
+          d="M236 144a68 68 0 0 1-68 68H80a12 12 0 0 1 0-24h88a44 44 0 0 0 0-88H61l28 28a12 12 0 0 1-17 17L24 97a12 12 0 0 1 0-17l48-48a12 12 0 1 1 17 17L61 76h107a68 68 0 0 1 68 68"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="i-motor" viewBox="0 0 256 256">
+        <path
+          class="tone"
+          d="M216 148v36c0 24-8 40-8 40H72l-29-50a20 20 0 0 1 34-20l19 30V76a20 20 0 0 1 40 0v56a20 20 0 0 1 40 0v16a20 20 0 0 1 40 0"
+        />
+        <path
+          d="M56 76a60 60 0 0 1 120 0 8 8 0 0 1-16 0 44 44 0 0 0-88 0 8 8 0 1 1-16 0m140 44-13 3a28 28 0 0 0-39-16V76a28 28 0 0 0-56 0v80l-4-6a28 28 0 0 0-48 28l29 50a8 8 0 1 0 14-8l-29-50a12 12 0 1 1 20-12h1l18 30a8 8 0 0 0 15-4V76a12 12 0 0 1 24 0v68a8 8 0 1 0 16 0v-12a12 12 0 0 1 24 0v20a8 8 0 0 0 16 0v-4a12 12 0 0 1 24 0v36c0 22-7 36-7 36a8 8 0 0 0 3 11l4 1a8 8 0 0 0 7-4c1-1 9-18 9-44v-36a28 28 0 0 0-28-28"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 256 256">
+        <path
+          d="M232 80 104 208a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17l48 48L216 64a12 12 0 0 1 17 17"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 256 256">
+        <path class="tone" d="M224 128a96 96 0 1 1-96-96 96 96 0 0 1 96 96" />
+        <path
+          d="M128 24a104 104 0 1 0 104 104A104 104 0 0 0 128 24m0 192a88 88 0 1 1 88-88 88 88 0 0 1-88 88m-8-80V80a8 8 0 0 1 16 0v56a8 8 0 0 1-16 0m20 36a12 12 0 1 1-12-12 12 12 0 0 1 12 12"
+          fill="currentColor"
+        />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header class="top">
+      <nav aria-label="Pages">
+        <ul>
+          <li><a href="how-it-works.html">What it does</a></li>
+          <li>
+            <a href="how-it-works-architecture.html" aria-current="page"
+              >How it is built, and why</a
+            >
+          </li>
+          <li><a href="how-it-works-research.html">The research</a></li>
+          <li><a href="how-it-works.html#label">The small print</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">How the button is built, and why</h1>
+        <p class="lead">
+          For whoever has to decide about it, or explain it. You don&rsquo;t need to know how to
+          program.
+        </p>
+      </section>
+
+      <section class="wrap" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">The architecture</h2>
+        <p class="lead under">
+          Everything runs in the visitor&rsquo;s browser. There is no server behind it.
+        </p>
+
+        <figure class="arch" aria-labelledby="arch-caption">
+          <div class="arch-zone">
+            <p class="arch-where">In the visitor&rsquo;s browser</p>
+            <div class="arch-row">
+              <div class="node">
+                <div class="pic" aria-hidden="true">
+                  <svg viewBox="0 0 240 150" aria-hidden="true">
+                    <rect x="0" y="0" width="240" height="20" fill="#d5dde9" />
+                    <circle cx="10" cy="10" r="3.6" fill="#8995a6" />
+                    <circle cx="22" cy="10" r="3.6" fill="#8995a6" />
+                    <circle cx="34" cy="10" r="3.6" fill="#8995a6" />
+                    <text x="16" y="46" font-size="16" font-weight="700">School closed</text>
+                    <rect x="16" y="58" width="120" height="6" fill="#b9c2d0" rx="3" />
+                    <rect x="16" y="70" width="104" height="6" fill="#b9c2d0" rx="3" />
+                    <rect x="16" y="82" width="112" height="6" fill="#b9c2d0" rx="3" />
+                    <svg
+                      x="150"
+                      y="32"
+                      width="74"
+                      height="60"
+                      viewBox="0 0 100 60"
+                      preserveAspectRatio="xMidYMid slice"
+                    >
+                      <rect x="0" y="0" width="100" height="60" fill="#bfe0f2" />
+                      <circle cx="76" cy="15" r="8" fill="#ffd982" />
+                      <path d="M0 44 28 16 50 38 66 26 100 50V60H0z" fill="#6aa57e" />
+                      <path d="M0 50q12-5 25 0t25 0 25 0 25 0V60H0z" fill="#1f7ae0" />
+                    </svg>
+                    <g transform="translate(106 106) scale(0.88)">
+                      <rect
+                        x="0"
+                        y="0"
+                        width="146"
+                        height="40"
+                        fill="#0b57e6"
+                        rx="20"
+                        stroke="#fff"
+                        stroke-width="2"
+                      />
+                      <use href="#i-person" x="8" y="6" width="28" height="28" color="#fff" />
+                      <text x="41" y="25.5" font-size="14.5" font-weight="700" fill="#fff">
+                        Accessibility
+                      </text>
+                    </g>
+                  </svg>
+                </div>
+                <h3>The website</h3>
+                <p>Any page. One line in it loads the button.</p>
+              </div>
+              <div class="wires">
+                <p class="wire">
+                  <span>loads</span
+                  ><svg viewBox="0 0 64 16" aria-hidden="true"><use href="#arrow" /></svg>
+                </p>
+                <p class="wire back">
+                  <span>changes how the page looks and sounds</span
+                  ><svg viewBox="0 0 64 16" aria-hidden="true"><use href="#arrow" /></svg>
+                </p>
+              </div>
+              <div class="node folder">
+                <div class="pic" aria-hidden="true">
+                  <svg viewBox="0 0 240 150" aria-hidden="true">
+                    <path
+                      d="M52 22h50l12 14h74a6 6 0 0 1 6 6v88a6 6 0 0 1-6 6H52a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z"
+                      fill="#c98f1b"
+                    />
+                    <g transform="rotate(-5 88 70)">
+                      <rect
+                        x="66"
+                        y="40"
+                        width="46"
+                        height="60"
+                        fill="#fff"
+                        rx="3"
+                        stroke="#6f6f6f"
+                      />
+                      <use href="#i-play" x="77" y="48" width="24" height="24" />
+                    </g>
+                    <g transform="rotate(0 120 64)">
+                      <rect
+                        x="98"
+                        y="34"
+                        width="46"
+                        height="60"
+                        fill="#fff"
+                        rx="3"
+                        stroke="#6f6f6f"
+                      />
+                      <use href="#i-person" x="107" y="40" width="28" height="28" />
+                    </g>
+                    <g transform="rotate(5 154 70)">
+                      <rect
+                        x="132"
+                        y="40"
+                        width="46"
+                        height="60"
+                        fill="#fff"
+                        rx="3"
+                        stroke="#6f6f6f"
+                      />
+                      <text x="155" y="70" font-size="20" font-weight="700" text-anchor="middle">
+                        Aa
+                      </text>
+                    </g>
+                    <path
+                      d="M40 66h160a5 5 0 0 1 5 6l-9 60a6 6 0 0 1-6 5H50a6 6 0 0 1-6-5l-9-60a5 5 0 0 1 5-6z"
+                      fill="#e9b440"
+                    />
+                    <text x="120" y="107" font-size="14" text-anchor="middle" font-weight="700">
+                      accessibility-widget
+                    </text>
+                  </svg>
+                </div>
+                <h3>The folder</h3>
+                <p>accessibility-widget, copied into the website.</p>
+                <div class="part">
+                  <h4>accessibility.js</h4>
+                  <p>
+                    The start file. Applies saved choices before the page appears, then loads the
+                    rest.
+                  </p>
+                </div>
+                <div class="part">
+                  <h4>a11yw.js</h4>
+                  <ul>
+                    <li><b>Panel:</b> the button and what it opens</li>
+                    <li><b>Settings:</b> checks each choice and saves it</li>
+                    <li><b>Switchboard:</b> starts and stops features</li>
+                    <li><b>Features:</b> one part for each setting</li>
+                    <li><b>Words:</b> English and Hindi</li>
+                  </ul>
+                </div>
+                <div class="part">
+                  <h4>fonts</h4>
+                  <p>Fetched only when a visitor picks one.</p>
+                </div>
+              </div>
+              <div class="wires">
+                <p class="wire">
+                  <span>saves</span
+                  ><svg viewBox="0 0 64 16" aria-hidden="true"><use href="#arrow" /></svg>
+                </p>
+                <p class="wire back">
+                  <span>reads on the next page</span
+                  ><svg viewBox="0 0 64 16" aria-hidden="true"><use href="#arrow" /></svg>
+                </p>
+              </div>
+              <div class="node">
+                <div class="pic" aria-hidden="true">
+                  <svg viewBox="0 0 240 150" aria-hidden="true">
+                    <rect x="76" y="4" width="88" height="142" fill="#1b1b1b" rx="13" />
+                    <rect x="82" y="14" width="76" height="120" fill="#fff" rx="4" />
+                    <rect
+                      x="90"
+                      y="26"
+                      width="60"
+                      height="24"
+                      fill="#ffc629"
+                      rx="4"
+                      stroke="#1b1b1b"
+                    />
+                    <text x="120" y="43" font-size="14" text-anchor="middle" font-weight="700">
+                      Dark
+                    </text>
+                    <rect
+                      x="90"
+                      y="58"
+                      width="60"
+                      height="24"
+                      fill="#ffc629"
+                      rx="4"
+                      stroke="#1b1b1b"
+                    />
+                    <text x="120" y="75" font-size="14" text-anchor="middle" font-weight="700">
+                      150%
+                    </text>
+                    <rect
+                      x="90"
+                      y="90"
+                      width="60"
+                      height="24"
+                      fill="#ffc629"
+                      rx="4"
+                      stroke="#1b1b1b"
+                    />
+                    <text x="120" y="107" font-size="14" text-anchor="middle" font-weight="700">
+                      Calm
+                    </text>
+                    <use href="#i-undo" x="186" y="54" width="40" height="40" />
+                    <path
+                      d="M66 40 40 30M66 74H34M66 108l-26 10"
+                      fill="none"
+                      stroke="#b9c2d0"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <h3>The visitor&rsquo;s device</h3>
+                <p>Keeps the choices. No account and no cookie.</p>
+              </div>
+            </div>
+          </div>
+          <p class="wire down">
+            <span>only in the cases below</span
+            ><svg viewBox="0 0 64 16" aria-hidden="true"><use href="#arrow" /></svg>
+          </p>
+          <div class="arch-zone outside">
+            <p class="arch-where">On the internet</p>
+            <ul>
+              <li>
+                <b>Some voices.</b> Reading aloud uses the voices of the browser. Some of them send
+                the text to the browser&rsquo;s maker. With the government setting they are used
+                only when the device has no voice for that language.
+              </li>
+              <li>
+                <b>Voice commands.</b> Chrome and Edge send what is said to Google or Microsoft. Off
+                unless the website switches them on, and never available with the government
+                setting.
+              </li>
+              <li>
+                <b>What a website adds itself.</b> It can connect its own voice service, or count
+                which settings are used, without knowing by whom. Both are off at first, and
+                counting is never possible with the government setting.
+              </li>
+            </ul>
+          </div>
+          <figcaption id="arch-caption">
+            The parts of the accessibility button, and what passes between them.
+          </figcaption>
+        </figure>
+
+        <h3 class="flow-title">What happens when somebody picks Dark</h3>
+        <ol class="flow">
+          <li>
+            <div class="pic" aria-hidden="true">
+              <svg viewBox="0 0 240 150" aria-hidden="true">
+                <text x="16" y="32" font-size="15" font-weight="700">Page colours</text>
+                <rect
+                  x="16"
+                  y="44"
+                  width="70"
+                  height="66"
+                  fill="#fff"
+                  stroke="#1b1b1b"
+                  stroke-width="1"
+                />
+                <rect x="28" y="52" width="46" height="32" fill="#f4f4f4" rx="4" stroke="#767676" />
+                <text
+                  x="43"
+                  y="75"
+                  font-size="18"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="#5d6b80"
+                >
+                  A
+                </text>
+                <text
+                  x="60"
+                  y="75"
+                  font-size="18"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="#5b8fdc"
+                >
+                  A
+                </text>
+                <text x="51" y="103" font-size="12" text-anchor="middle">Normal</text>
+                <rect
+                  x="86"
+                  y="44"
+                  width="70"
+                  height="66"
+                  fill="#ffc629"
+                  stroke="#1b1b1b"
+                  stroke-width="2"
+                />
+                <rect x="98" y="52" width="46" height="32" fill="#000" rx="4" stroke="#767676" />
+                <text
+                  x="113"
+                  y="75"
+                  font-size="18"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="#fff"
+                >
+                  A
+                </text>
+                <text
+                  x="130"
+                  y="75"
+                  font-size="18"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="#ffeb3b"
+                >
+                  A
+                </text>
+                <text x="121" y="103" font-size="12" text-anchor="middle">Dark</text>
+                <rect
+                  x="156"
+                  y="44"
+                  width="70"
+                  height="66"
+                  fill="#fff"
+                  stroke="#1b1b1b"
+                  stroke-width="1"
+                />
+                <rect x="168" y="52" width="46" height="32" fill="#fff" rx="4" stroke="#767676" />
+                <text
+                  x="183"
+                  y="75"
+                  font-size="18"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="#000"
+                >
+                  A
+                </text>
+                <text
+                  x="200"
+                  y="75"
+                  font-size="18"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="#00c"
+                >
+                  A
+                </text>
+                <text x="191" y="103" font-size="12" text-anchor="middle">Light</text>
+                <use href="#i-motor" x="112" y="74" width="78" height="78" />
+              </svg>
+            </div>
+            <b>Panel</b> The visitor presses Dark.
+          </li>
+          <li>
+            <div class="pic" aria-hidden="true">
+              <svg viewBox="0 0 240 150" aria-hidden="true">
+                <rect x="76" y="4" width="88" height="160" fill="#1b1b1b" rx="13" />
+                <rect x="82" y="14" width="76" height="150" fill="#fff" rx="4" />
+                <rect x="90" y="40" width="60" height="24" fill="#ffc629" rx="4" stroke="#1b1b1b" />
+                <text x="120" y="57" font-size="14" text-anchor="middle" font-weight="700">
+                  Dark
+                </text>
+                <use href="#i-check" x="104" y="78" width="32" height="32" color="#2f9e5b" />
+              </svg>
+            </div>
+            <b>Settings</b> Checks that Dark is a valid choice and saves it on the device.
+          </li>
+          <li>
+            <div class="pic" aria-hidden="true">
+              <svg viewBox="0 0 240 150" aria-hidden="true">
+                <rect
+                  x="22"
+                  y="24"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="33" cy="35" r="6.5" fill="#6f6f6f" />
+                <rect
+                  x="74"
+                  y="24"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="85" cy="35" r="6.5" fill="#6f6f6f" />
+                <rect
+                  x="126"
+                  y="24"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="137" cy="35" r="6.5" fill="#6f6f6f" />
+                <rect
+                  x="178"
+                  y="24"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="189" cy="35" r="6.5" fill="#6f6f6f" />
+                <rect
+                  x="22"
+                  y="64"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="33" cy="75" r="6.5" fill="#6f6f6f" />
+                <rect
+                  x="74"
+                  y="64"
+                  width="40"
+                  height="22"
+                  fill="#ffc629"
+                  rx="11"
+                  stroke="#1b1b1b"
+                  stroke-width="2"
+                />
+                <circle cx="103" cy="75" r="6.5" fill="#000" />
+                <rect
+                  x="126"
+                  y="64"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="137" cy="75" r="6.5" fill="#6f6f6f" />
+                <rect
+                  x="178"
+                  y="64"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="189" cy="75" r="6.5" fill="#6f6f6f" />
+                <rect
+                  x="22"
+                  y="104"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="33" cy="115" r="6.5" fill="#6f6f6f" />
+                <rect
+                  x="74"
+                  y="104"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="85" cy="115" r="6.5" fill="#6f6f6f" />
+                <rect
+                  x="126"
+                  y="104"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="137" cy="115" r="6.5" fill="#6f6f6f" />
+                <rect
+                  x="178"
+                  y="104"
+                  width="40"
+                  height="22"
+                  fill="#fff"
+                  rx="11"
+                  stroke="#6f6f6f"
+                  stroke-width="2"
+                />
+                <circle cx="189" cy="115" r="6.5" fill="#6f6f6f" />
+              </svg>
+            </div>
+            <b>Switchboard</b> Sees what has changed and calls the feature for page colours.
+          </li>
+          <li>
+            <div class="pic" aria-hidden="true">
+              <svg viewBox="0 0 240 150" aria-hidden="true">
+                <rect x="0" y="0" width="240" height="150" fill="#fff" />
+                <text x="16" y="40" font-size="20" font-weight="700" fill="#1b1b1b">
+                  School closed
+                </text>
+                <text x="16" y="66" font-size="14" fill="#1b1b1b">Heavy rain is expected.</text>
+                <text x="16" y="90" font-size="14" fill="#0b4fd6" text-decoration="underline">
+                  Who to call
+                </text>
+                <g transform="rotate(-8 180 110)">
+                  <rect
+                    x="132"
+                    y="94"
+                    width="92"
+                    height="34"
+                    fill="#ffc629"
+                    rx="4"
+                    stroke="#1b1b1b"
+                    stroke-width="1.5"
+                  />
+                  <circle cx="144" cy="111" r="4" fill="#fff" stroke="#1b1b1b" />
+                  <text x="184" y="117" font-size="17" font-weight="700" text-anchor="middle">
+                    dark
+                  </text>
+                </g>
+              </svg>
+            </div>
+            <b>Feature</b> Puts one marker on the page: dark.
+          </li>
+          <li>
+            <div class="pic" aria-hidden="true">
+              <svg viewBox="0 0 240 150" aria-hidden="true">
+                <rect x="0" y="0" width="240" height="150" fill="#000" />
+                <text x="16" y="40" font-size="20" font-weight="700" fill="#fff">
+                  School closed
+                </text>
+                <text x="16" y="66" font-size="14" fill="#fff">Heavy rain is expected.</text>
+                <text x="16" y="90" font-size="14" fill="#ffeb3b" text-decoration="underline">
+                  Who to call
+                </text>
+                <rect x="12" y="108" width="216" height="30" fill="#fff" rx="6" />
+                <use href="#i-check" x="20" y="113" width="20" height="20" color="#1b1b1b" />
+                <text x="48" y="128" font-size="14" font-weight="700">Page colours: Dark</text>
+              </svg>
+            </div>
+            <b>Page</b> Turns dark. The panel shows the change, and screen readers announce it.
+          </li>
+        </ol>
+        <p class="after">
+          Undo takes the marker away again, and the page is as it was. A few features need more than
+          a marker, for example to pause a film. They remember what they touched and put it back.
+        </p>
+      </section>
+
+      <section class="tint" id="decisions" aria-labelledby="decisions-title">
+        <div class="wrap">
+          <h2 id="decisions-title">Why it is built this way</h2>
+          <p class="lead under">Eight decisions, and what each one costs.</p>
+          <ul class="decisions">
+            <li>
+              <h3>One folder and one line</h3>
+              <p>
+                Many websites are looked after by people without programming tools. They can copy a
+                folder and paste a line. The start file finds everything else from its own address,
+                so the folder can sit anywhere.
+              </p>
+              <p class="price"><b>The price:</b> A new version means copying the folder again.</p>
+            </li>
+            <li>
+              <h3>It changes how a page looks and sounds, never what it says</h3>
+              <p>
+                Tools that try to repair a website while people use it have driven blind visitors
+                away (<a href="how-it-works-research.html#makati">Makati, 2024</a>), and disability
+                organisations warn against them (<a href="how-it-works-research.html#edf"
+                  >joint statement, 2023</a
+                >). So this button adds no descriptions, labels or hidden code to a page.
+              </p>
+              <p class="price">
+                <b>The price:</b> A website that is hard to use stays hard to use. Its owner has to
+                repair it.
+              </p>
+            </li>
+            <li>
+              <h3>Saved choices come before the page</h3>
+              <p>
+                Somebody with migraine who chose dark colours must not get a white flash on every
+                new page. So the start file applies saved choices before anything is drawn.
+              </p>
+              <p class="price">
+                <b>The price:</b> The page waits for one small file, about 5.5 KB.
+              </p>
+            </li>
+            <li>
+              <h3>The panel is sealed off from the website</h3>
+              <p>
+                It has a closed-off space of its own in the page. The website&rsquo;s design
+                can&rsquo;t break the panel, and the panel&rsquo;s design can&rsquo;t leak into the
+                website.
+              </p>
+              <p class="price">
+                <b>The price:</b> The panel looks the same on every website, apart from its colour
+                and corner.
+              </p>
+            </li>
+            <li>
+              <h3>Every step can be taken back</h3>
+              <p>
+                People try things only when trying is safe, and the W3C asks for a simple way back
+                (<a href="how-it-works-research.html#coga">W3C, 2021</a>). Undo goes back up to 30
+                steps. A test switches every setting on and off and checks that the page is exactly
+                as it was.
+              </p>
+              <p class="price"><b>The price:</b> Each feature has to remember what it touched.</p>
+            </li>
+            <li>
+              <h3>Choices stay on the device</h3>
+              <p>
+                What somebody needs to read a page says something about their health. So there is no
+                account, no cookie and no list of users.
+              </p>
+              <p class="price">
+                <b>The price:</b> The choices don&rsquo;t follow people to another device or another
+                website.
+              </p>
+            </li>
+            <li>
+              <h3>The button says what it is</h3>
+              <p>
+                Older people didn&rsquo;t know the picture of a person that phones use (<a
+                  href="how-it-works-research.html#avila"
+                  >&#193;vila-Mu&#241;oz, 2026</a
+                >). So the button carries the word, and at the top of a page also what it is for:
+                bigger text, colours, read aloud.
+              </p>
+              <p class="price">
+                <b>The price:</b> It covers a little more of a phone screen until people scroll.
+              </p>
+            </li>
+            <li>
+              <h3>It goes by the letters, not by the label</h3>
+              <p>
+                The government&rsquo;s translation service Bhashini puts Hindi or Tamil in place of
+                the English text, but the page still says it is English. So the button looks at the
+                letters themselves before it picks a voice or spreads letters apart.
+              </p>
+              <p class="price">
+                <b>The price:</b> Letters tell the script, not always the language. Marathi can be
+                read by a Hindi voice.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="wrap next">
+        <a href="how-it-works-research.html">Next: The research</a> What was measured, by whom, and
+        what nobody knows yet.
+      </p>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <h2 id="add">Add it to a website</h2>
+        <p class="good">
+          <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-alert" /></svg
+          ><span
+            ><b>Good to know:</b> The button doesn&rsquo;t make a website meet any law or standard.
+            <a href="how-it-works.html#label">What it can&rsquo;t do, in large print</a></span
+          >
+        </p>
+        <ol class="steps">
+          <li>
+            Copy the folder accessibility-widget into the main folder of the website, where the home
+            page is.
+          </li>
+          <li>
+            Paste this line just before &lt;/head&gt;:
+            <code>&lt;script src="/accessibility-widget/accessibility.js"&gt;&lt;/script&gt;</code>
+          </li>
+          <li>
+            Open the website. The button is in the bottom corner. These pages came along with the
+            folder.
+          </li>
+        </ol>
+        <h2>Who reads what</h2>
+        <dl class="who">
+          <div>
+            <dt>Visitors, officials, managers, designers</dt>
+            <dd>These three pages.</dd>
+          </div>
+          <div>
+            <dt>Whoever puts the button on a website</dt>
+            <dd>
+              The three steps above. README.md in the same folder says more, for example where the
+              line goes in WordPress. Any text editor opens it.
+            </dd>
+          </div>
+          <div>
+            <dt>Programmers and auditors</dt>
+            <dd>
+              The .md files in the docs folder of the project. They go down to the code and the
+              tests.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+a11yw.settings:
+  type: config_object
+  label: 'Accessibility widget settings'
+  mapping:
+    preset: { type: string, label: 'Preset' }
+    languages: { type: sequence, label: 'Languages', sequence: { type: string } }
+    side: { type: string, label: 'Side' }
+    bottom: { type: integer, label: 'Bottom offset' }
+    side_offset: { type: integer, label: 'Side offset' }
+    statement_url: { type: string, label: 'Statement URL' }
+    report_url: { type: string, label: 'Report URL' }
+    shortcut: { type: boolean, label: 'Keyboard shortcut' }
+    accent: { type: string, label: 'Accent colour' }
+    tts_endpoint: { type: string, label: 'TTS endpoint' }
+    exclude: { type: string, label: 'Excluded selectors' }
+    disabled: { type: sequence, label: 'Disabled features', sequence: { type: string } }

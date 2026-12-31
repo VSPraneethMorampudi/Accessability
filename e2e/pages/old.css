@@ -1,0 +1,14 @@
+body {
+  margin: 0;
+  font:
+    11px/14px Verdana,
+    Arial,
+    sans-serif;
+  color: #777;
+}
+td {
+  font-size: 11px;
+}
+h1 {
+  font-size: 14px;
+}

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The research behind the accessibility button</title>
+    <meta
+      name="description"
+      content="The studies, surveys and standards behind the accessibility button, and what is not known yet."
+    />
+    <link rel="stylesheet" href="how-it-works.css" />
+    <script src="accessibility.js" data-about-url="false" data-exclude=".pic,.slot"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header class="top">
+      <nav aria-label="Pages">
+        <ul>
+          <li><a href="how-it-works.html">What it does</a></li>
+          <li><a href="how-it-works-architecture.html">How it is built, and why</a></li>
+          <li><a href="how-it-works-research.html" aria-current="page">The research</a></li>
+          <li><a href="how-it-works.html#label">The small print</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">The research behind the button</h1>
+        <p class="lead">
+          What each study found, what to keep in mind, and how much of it we read ourselves.
+        </p>
+      </section>
+
+      <section class="paper" id="research" aria-labelledby="research-title">
+        <div class="wrap">
+          <h2 id="research-title">Where the research comes from</h2>
+          <ul class="kinds">
+            <li>
+              <h3>Web standards</h3>
+              <p>
+                <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> by the W3C is the international
+                standard for accessible websites. The rules for Indian government websites (GIGW)
+                build on an earlier version of it.
+              </p>
+            </li>
+            <li>
+              <h3>Studies</h3>
+              <p>
+                Published papers in which researchers measured how people read, tap, listen and
+                watch. Newer ones first, where there were any.
+              </p>
+            </li>
+            <li>
+              <h3>Surveys</h3>
+              <p>
+                What people with disabilities say they use, mainly from WebAIM, a non-profit group
+                at Utah State University.
+              </p>
+            </li>
+            <li>
+              <h3>Tools people already have</h3>
+              <p>
+                We compared what others offer: the Indian government&rsquo;s
+                <a href="https://ux4g.gov.in/resources/accessibility-widget">UX4G widget</a>, the
+                reading modes of Edge and Chrome, the settings of phones, and three paid tools.
+              </p>
+            </li>
+          </ul>
+          <p class="after">
+            On 31 December 2026 we looked up the studies again. The last line of each entry says
+            what we read. Most full papers are behind a paywall or closed to automatic reading, so
+            for many it was the summary. An AI assistant helped with the search and the summaries.
+            Before you quote a number, open the link.
+          </p>
+          <h3 class="src-group" id="r-0">Reading</h3>
+          <ul class="rows sources" aria-labelledby="r-0">
+            <li id="zorzi" tabindex="-1">
+              <div class="row-head">
+                <h4>Zorzi and colleagues, 2012</h4>
+                <p>
+                  <a href="https://doi.org/10.1073/pnas.1205566109"
+                    >Extra-large letter spacing improves reading in dyslexia</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  74 children with dyslexia, aged 8 to 14. With wider spacing they read more
+                  accurately and faster.
+                </p>
+                <p>
+                  <b>Keep in mind:</b> Other researchers questioned the conclusions, and the authors
+                  replied. A later study found fewer mistakes but no more speed.
+                </p>
+                <p class="checked">We read: summary of the study</p>
+              </div>
+            </li>
+            <li id="azzarello" tabindex="-1">
+              <div class="row-head">
+                <h4>Azzarello and colleagues, 2026</h4>
+                <p>
+                  <a href="https://doi.org/10.1007/s11881-026-00389-8"
+                    >Does font improve reading in dyslexic children?</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  15 studies with 688 readers taken together. Fonts made for dyslexia had no
+                  reliable effect on speed or accuracy.
+                </p>
+                <p class="checked">We read: summary of the study</p>
+              </div>
+            </li>
+            <li id="niklaus" tabindex="-1">
+              <div class="row-head">
+                <h4>Niklaus and colleagues, 2023</h4>
+                <p><a href="https://doi.org/10.1145/3544548.3581367">Digital reading rulers</a></p>
+              </div>
+              <div>
+                <p>
+                  91 readers with dyslexia and 86 without. Three of four rulers added 10 to 20 words
+                  per minute on average.
+                </p>
+                <p>
+                  <b>Keep in mind:</b> One online study. Reading faster isn&rsquo;t the same as
+                  understanding more, and our own two guides were not in it.
+                </p>
+                <p class="checked">We read: summary by the authors&rsquo; company, Adobe</p>
+              </div>
+            </li>
+            <li id="wood" tabindex="-1">
+              <div class="row-head">
+                <h4>Wood and colleagues, 2018</h4>
+                <p>
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5494021"
+                    >Does use of text-to-speech and related read-aloud tools improve reading
+                    comprehension for students with reading disabilities?</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  22 studies taken together. Reading aloud improved understanding, with an effect of
+                  0.35, which is small to moderate.
+                </p>
+                <p><b>Keep in mind:</b> The studies were done with students.</p>
+                <p class="checked">We read: summary of the study</p>
+              </div>
+            </li>
+            <li id="sweller" tabindex="-1">
+              <div class="row-head">
+                <h4>Sweller, 1988</h4>
+                <p>
+                  <a href="https://doi.org/10.1207/s15516709cog1202_4"
+                    >Cognitive load during problem solving</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  The theory that working memory is limited, and that anything beside the task uses
+                  some of it.
+                </p>
+                <p><b>Keep in mind:</b> A theory about learning, not a test of websites.</p>
+                <p class="checked">Not looked up again</p>
+              </div>
+            </li>
+            <li id="harp" tabindex="-1">
+              <div class="row-head">
+                <h4>Harp and Mayer, 1998</h4>
+                <p>
+                  <a href="https://doi.org/10.1037/0022-0663.90.3.414"
+                    >How seductive details do their damage</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  Students remembered and understood less when interesting but irrelevant pictures
+                  and stories were added to a science text.
+                </p>
+                <p><b>Keep in mind:</b> Not every later study found the same.</p>
+                <p class="checked">We read: only what later papers say about it</p>
+              </div>
+            </li>
+            <li id="aap" tabindex="-1">
+              <div class="row-head">
+                <h4>American Academy of Pediatrics and three other medical groups, 2009</h4>
+                <p>
+                  <a
+                    href="https://www.aao.org/clinical-statement/joint-statement-learning-disabilities-dyslexia-vis"
+                    >Learning disabilities, dyslexia, and vision</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  Tinted lenses and filters are not recommended for dyslexia, because the evidence
+                  doesn&rsquo;t support them.
+                </p>
+                <p class="checked">We read: summary of the statement</p>
+              </div>
+            </li>
+          </ul>
+          <h3 class="src-group" id="r-1">Colour</h3>
+          <ul class="rows sources" aria-labelledby="r-1">
+            <li id="rello" tabindex="-1">
+              <div class="row-head">
+                <h4>Rello and Bigham, 2017</h4>
+                <p>
+                  <a href="https://doi.org/10.1145/3132525.3132546"
+                    >Good background colors for readers</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  341 people, 89 of them with dyslexia. Warm backgrounds such as peach helped both
+                  groups. Cool ones such as blue-grey made reading harder.
+                </p>
+                <p><b>Keep in mind:</b> One study, with Spanish speakers.</p>
+                <p class="checked">We read: summary of the study</p>
+              </div>
+            </li>
+            <li id="piepenbrock" tabindex="-1">
+              <div class="row-head">
+                <h4>Piepenbrock and colleagues, 2013</h4>
+                <p>
+                  <a href="https://doi.org/10.1080/00140139.2013.790485"
+                    >Positive display polarity is advantageous for both younger and older adults</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  Both age groups saw more sharply and found more mistakes with dark text on a light
+                  page.
+                </p>
+                <p class="checked">We read: summary of the study</p>
+              </div>
+            </li>
+            <li id="webaim-low" tabindex="-1">
+              <div class="row-head">
+                <h4>WebAIM, 2018</h4>
+                <p>
+                  <a href="https://webaim.org/projects/lowvisionsurvey2"
+                    >Survey of users with low vision</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  248 people. About half used a high contrast mode, and 71% of those preferred light
+                  text on dark.
+                </p>
+                <p>
+                  <b>Keep in mind:</b> People chose to take part, so it doesn&rsquo;t speak for
+                  everybody.
+                </p>
+                <p class="checked">We read: the page itself</p>
+              </div>
+            </li>
+            <li id="machado" tabindex="-1">
+              <div class="row-head">
+                <h4>Machado, Oliveira and Fernandes, 2009</h4>
+                <p>
+                  <a href="https://doi.org/10.1109/TVCG.2009.113"
+                    >A physiologically-based model for simulation of color vision deficiency</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  A model that works out which colours people with each type of deficiency confuse.
+                </p>
+                <p>
+                  <b>Keep in mind:</b> The model shows what is lost. How to give it back is our step
+                  after that.
+                </p>
+                <p class="checked">We read: summary by the authors</p>
+              </div>
+            </li>
+            <li id="birch" tabindex="-1">
+              <div class="row-head">
+                <h4>Birch, 2012</h4>
+                <p>
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/22472762/"
+                    >Worldwide prevalence of red-green color deficiency</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  About 8% of men and 0.4% of women of European descent, and 4 to 6.5% of men of
+                  Chinese and Japanese descent.
+                </p>
+                <p class="checked">We read: summary of the study</p>
+              </div>
+            </li>
+          </ul>
+          <h3 class="src-group" id="r-2">Sound and captions</h3>
+          <ul class="rows sources" aria-labelledby="r-2">
+            <li id="gernsbacher" tabindex="-1">
+              <div class="row-head">
+                <h4>Gernsbacher, 2015</h4>
+                <p>
+                  <a href="https://doi.org/10.1177/2372732215602130"
+                    >Video captions benefit everyone</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  Looks at more than 100 studies. Captions improve understanding, attention and
+                  memory.
+                </p>
+                <p><b>Keep in mind:</b> An overview written for policy makers.</p>
+                <p class="checked">We read: summary of the study</p>
+              </div>
+            </li>
+            <li id="thompson" tabindex="-1">
+              <div class="row-head">
+                <h4>Thompson and colleagues, 2026</h4>
+                <p><a href="https://arxiv.org/abs/2609.11408">Are caption metrics broken?</a></p>
+              </div>
+              <div>
+                <p>
+                  216 people, in a survey for deaf and hard of hearing viewers. Nearly half changed
+                  the place of their captions, and most changed the size of the text or the length
+                  of the lines.
+                </p>
+                <p>
+                  <b>Keep in mind:</b> The study was mainly about the quality of captions, not about
+                  where they stand.
+                </p>
+                <p class="checked">We read: the part about caption settings</p>
+              </div>
+            </li>
+          </ul>
+          <h3 class="src-group" id="r-3">Hands, keyboard and finding things</h3>
+          <ul class="rows sources" aria-labelledby="r-3">
+            <li id="findlater" tabindex="-1">
+              <div class="row-head">
+                <h4>Findlater and colleagues, 2017</h4>
+                <p>
+                  <a href="https://faculty.washington.edu/leahkf/pubs/CHI2017-TouchscreenAccess.pdf"
+                    >Comparing touchscreen and mouse input performance by people with and without
+                    upper body motor impairments</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  16 people with limited arm movement and 16 without. The first group made three
+                  times as many tapping mistakes on a touch screen as with a mouse. Targets should
+                  be at least 18 mm.
+                </p>
+                <p><b>Keep in mind:</b> A small group, in a lab.</p>
+                <p class="checked">We read: summary of the study</p>
+              </div>
+            </li>
+            <li id="chen" tabindex="-1">
+              <div class="row-head">
+                <h4>Chen and colleagues, 2013</h4>
+                <p>
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3572909"
+                    >Touch screen performance by individuals with and without motor control
+                    disabilities</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  53 people, buttons from 10 to 30 mm. People with limited movement kept getting
+                  better as buttons grew. The others stopped at 20 mm.
+                </p>
+                <p class="checked">We read: summary by the W3C</p>
+              </div>
+            </li>
+            <li id="webaim-sr" tabindex="-1">
+              <div class="row-head">
+                <h4>WebAIM, 2026</h4>
+                <p>
+                  <a href="https://webaim.org/projects/screenreadersurvey11/"
+                    >Screen reader user survey 11</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  1,780 people. 68% start with the headings to find something on a long page, and
+                  84% say better websites would help them more than better software.
+                </p>
+                <p>
+                  <b>Keep in mind:</b> People chose to take part, so it doesn&rsquo;t speak for
+                  everybody.
+                </p>
+                <p class="checked">We read: the page itself</p>
+              </div>
+            </li>
+            <li id="avila" tabindex="-1">
+              <div class="row-head">
+                <h4>&#193;vila-Mu&#241;oz and colleagues, 2026</h4>
+                <p>
+                  <a href="https://doi.org/10.3389/fcomm.2026.1808537"
+                    >Visual design and accessibility settings</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  16 people, 73 years old on average. None of them knew the picture of a person that
+                  phones use for accessibility. One said: &ldquo;accessibility, and then I get
+                  lost&rdquo;.
+                </p>
+                <p><b>Keep in mind:</b> A small group, and about phones.</p>
+                <p class="checked">We read: part of the study, and a summary of the rest</p>
+              </div>
+            </li>
+          </ul>
+          <h3 class="src-group" id="r-4">Tools like this one</h3>
+          <ul class="rows sources" aria-labelledby="r-4">
+            <li id="makati" tabindex="-1">
+              <div class="row-head">
+                <h4>Makati, Tigwell and Shinohara, 2024</h4>
+                <p>
+                  <a href="https://doi.org/10.1145/3663548.3675650"
+                    >The promise and pitfalls of web accessibility overlays for blind and low vision
+                    users</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  47 people answered. As many as 42% had stopped using websites because of such
+                  tools: they changed the layout, were slow, or got in the way of people&rsquo;s own
+                  screen readers.
+                </p>
+                <p class="checked">We read: summary by one of the authors</p>
+              </div>
+            </li>
+            <li id="edf" tabindex="-1">
+              <div class="row-head">
+                <h4>European Disability Forum and IAAP, 2023</h4>
+                <p>
+                  <a
+                    href="https://www.edf-feph.org/publications/joint-statement-on-accessibility-overlays/"
+                    >Joint statement on accessibility overlays</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>
+                  Such tools don&rsquo;t make a website accessible, and they don&rsquo;t replace
+                  repairing it.
+                </p>
+                <p class="checked">We read: summary of the statement</p>
+              </div>
+            </li>
+            <li id="coga" tabindex="-1">
+              <div class="row-head">
+                <h4>W3C, 2021</h4>
+                <p>
+                  <a href="https://www.w3.org/TR/coga-usable/"
+                    >Making content usable for people with cognitive and learning disabilities</a
+                  >
+                </p>
+              </div>
+              <div>
+                <p>Few main choices on a screen, and a simple way back after a wrong step.</p>
+                <p><b>Keep in mind:</b> Advice from experts, not a study.</p>
+                <p class="checked">Not looked up again</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap split" id="limits" aria-labelledby="limits-title">
+        <div class="split-head">
+          <h2 id="limits-title">What we don&rsquo;t know yet</h2>
+          <p class="lead">
+            The research says what is likely to help. It doesn&rsquo;t prove that this button does.
+          </p>
+        </div>
+        <ul class="split-body plain">
+          <li>
+            <b>No one with a disability has tested it.</b> This is the biggest gap, and the first
+            thing to do next.
+          </li>
+          <li>
+            <b>It doesn&rsquo;t make a website meet any law or standard.</b> Only the
+            website&rsquo;s owner can do that.
+          </li>
+          <li>
+            <b>It hasn&rsquo;t been tried with real screen readers</b> by people who use them every
+            day, or on a real iPhone or Android phone. The automatic tests are made for four kinds
+            of browser. The latest ran only in Chrome, at computer and phone size.
+          </li>
+          <li>
+            <b>The panel speaks only English and Hindi,</b> and no native speaker has checked the
+            Hindi yet.
+          </li>
+          <li><b>Reader view cuts off very long pages</b> without saying so.</li>
+          <li><b>Voice commands stay silent</b> when they don&rsquo;t recognise a command.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

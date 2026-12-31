@@ -1,0 +1,13 @@
+{
+  "name": "@a11yw/locales",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UI strings per language. Same keys in every file; English is the fallback.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./*.json": "./src/*.json"
+  },
+  "license": "MIT"
+}
