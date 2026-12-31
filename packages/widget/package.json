@@ -30,7 +30,7 @@
     "@a11yw/locales": "workspace:*",
     "@a11yw/ui": "workspace:*",
     "@fontsource/atkinson-hyperlegible": "^5.1.0",
-    "@fontsource/opendyslexic": "^5.3.0"
+    "@fontsource/opendyslexic": "^6.0.0"
   },
   "license": "MIT",
   "keywords": [
