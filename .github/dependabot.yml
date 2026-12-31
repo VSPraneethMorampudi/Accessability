@@ -1,13 +1,20 @@
+# At most two pull requests a month: one for packages, one for GitHub's own actions.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: weekly }
-    open-pull-requests-limit: 10
+    schedule: { interval: monthly }
     groups:
-      dev-tooling:
+      packages:
         patterns: ['*']
-        update-types: [minor, patch]
+    # Big version jumps can break the build, so they are done by hand.
+    # This doesn't hold back security updates.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    groups:
+      actions:
+        patterns: ['*']
